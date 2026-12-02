@@ -143,4 +143,10 @@
     <loc>https://raschetus.ru/stati/shablon-opiu-dlya-sellera/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
+  <url>
+    <loc>https://raschetus.ru/belarus/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
