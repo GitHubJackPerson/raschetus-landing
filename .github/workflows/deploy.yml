@@ -27,6 +27,7 @@ on:
       - 'china/**'
       - 'favicon.svg'
       - 'robots.txt'
+      - 'llms.txt'
       - 'sitemap.xml'
       - 'assets/**'
       - '.github/workflows/deploy.yml'
@@ -52,7 +53,7 @@ jobs:
       - name: Stage site
         run: |
           mkdir -p _site
-          cp -r index.html calculator postavki unit-ekonomika opiu reklama akcii wildberries stati novoe komanda ozon-wb assistant analitika-ozon analitika-wildberries belarus china info favicon.svg robots.txt sitemap.xml assets _site/
+          cp -r index.html calculator postavki unit-ekonomika opiu reklama akcii wildberries stati novoe komanda ozon-wb assistant analitika-ozon analitika-wildberries belarus china info favicon.svg robots.txt llms.txt sitemap.xml assets _site/
 
       - name: Deploy (rsync mirror)
         run: |
