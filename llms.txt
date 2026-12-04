@@ -1,0 +1,49 @@
+# Расчётус
+
+> Расчётус — сервис аналитики для продавцов Ozon и Wildberries: чистая прибыль по каждому товару, ОПиУ (P&L), движение денег, юнит-экономика, окупаемость рекламы, планирование поставок и ИИ Ассистент, который знает данные магазина. Данные приходят из кабинетов продавца по API-ключам, отчёты считаются на сервере. Попробовать на своих магазинах — 5 дней бесплатно, Wildberries — бесплатно до 31 декабря 2026 года.
+
+Для кого: продавцы Ozon и Wildberries — от одного магазина до нескольких юрлиц и команды. Несколько магазинов Ozon и WB видны в одном кабинете. Отчёты можно смотреть в рублях или в валюте магазина (тенге, белорусские рубли, юани) по курсу ЦБ на каждый день. Интерфейс на русском языке.
+
+Кабинет: https://mp.raschetus.ru. Регистрация: https://mp.raschetus.ru/register
+
+## Возможности
+
+- [Аналитика Ozon](https://raschetus.ru/analitika-ozon/): прибыль по товарам, ОПиУ, ОДДС, юнит-экономика, реклама, поставки
+- [Аналитика Wildberries](https://raschetus.ru/analitika-wildberries/): прибыль по товарам, ОПиУ со скидкой WB (СПП), ОДДС по выплатам
+- [ОПиУ (P&L)](https://raschetus.ru/opiu/): от выручки до чистой прибыли по месяцам с удержаниями, себестоимостью, расходами и налогом
+- [Юнит-экономика](https://raschetus.ru/unit-ekonomika/): доход, комиссия, логистика, реклама и налог на одну продажу, убыточные SKU
+- [Реклама: ДРР и окупаемость](https://raschetus.ru/reklama/): сколько можно отдать за заказ без убытка и бюджет под план заказов
+- [Планирование поставок](https://raschetus.ru/postavki/): сколько и в какие кластеры Ozon везти по скорости продаж и остаткам
+- [Акции Ozon](https://raschetus.ru/akcii/): маржа товара в акции и точка безубыточности
+- [Ozon и WB в одном отчёте](https://raschetus.ru/ozon-wb/): прибыль, деньги и баланс по всем магазинам
+- [ИИ Ассистент](https://raschetus.ru/assistant/): отвечает по данным магазина, проверяет гипотезы, ставит задачи; в кабинете, Telegram и MAX
+- [Команда](https://raschetus.ru/komanda/): 5 мест в каждом тарифе, права по разделам и магазинам
+- [Калькулятор прибыли Ozon](https://raschetus.ru/calculator/): бесплатно, без регистрации
+- [Что нового](https://raschetus.ru/novoe/): обновления по месяцам
+
+## Статьи
+
+- [Все статьи](https://raschetus.ru/stati/)
+- [Как посчитать чистую прибыль на Ozon](https://raschetus.ru/stati/kak-poschitat-chistuyu-pribyl-ozon/)
+- [Шаблон таблицы юнит-экономики Ozon](https://raschetus.ru/stati/yunit-ekonomika-ozon-shablon-tablicy/)
+- [Как посчитать ДРР на Ozon](https://raschetus.ru/stati/kak-poschitat-drr-ozon/)
+- [Как читать отчёт о реализации Ozon](https://raschetus.ru/stati/kak-chitat-otchet-o-realizacii-ozon/)
+- [Когда Ozon перечисляет деньги](https://raschetus.ru/stati/kogda-ozon-perechislyaet-dengi/)
+- [Планирование поставок Ozon по кластерам](https://raschetus.ru/stati/planirovanie-postavok-ozon-po-klasteram/)
+- [Подсорт на Ozon](https://raschetus.ru/stati/chto-takoe-podsort-ozon/)
+- [Самовыкупы в учёте прибыли](https://raschetus.ru/stati/samovykupy-uchet-v-pribyli/)
+
+## База знаний
+
+- [База знаний](https://raschetus.ru/docs/): как устроен каждый раздел сервиса
+- [Начало работы](https://raschetus.ru/docs/getting-started/): регистрация, подключение магазина, тарифы
+- [Тарифы](https://raschetus.ru/docs/getting-started/tariffs/)
+- [Финансы](https://raschetus.ru/docs/finances/): ОПиУ, ОДДС, Баланс, платёжный календарь, финплан
+- [Аналитика](https://raschetus.ru/docs/analytics/): Операционка, Юнит-экономика, бюджет рекламы, возвраты, покупатели
+- [Поставки](https://raschetus.ru/docs/supplies/)
+- [Частые вопросы](https://raschetus.ru/docs/faq/general-faq/)
+
+## Optional
+
+- [Продавцам из Беларуси](https://raschetus.ru/belarus/): прибыль в белорусских рублях по курсу на каждый день
+- [Продавцам из Китая](https://raschetus.ru/china/): прибыль в юанях или рублях, отчёт WB на китайском разобран по строкам
