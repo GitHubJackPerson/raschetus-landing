@@ -88,6 +88,8 @@
           typeInput.value = it.product_type;
           typeField.classList.add('ok');
           $('typeHint').textContent = it.main_category + ' · ' + it.category;
+          /* The new seller checkbox matters only for Fashion types (server marks them) */
+          $('fashionField').hidden = !it.is_fashion;
           /* Медианный выкуп для типа (сервер: тип -> категория -> общий) —
              подставляем, пока юзер не правил поле сам */
           if (it.default_buyout_pct && !buyoutTouched) {
@@ -109,6 +111,7 @@
     chosen = null;
     typeField.classList.remove('ok');
     $('typeHint').textContent = '';
+    $('fashionField').hidden = true;
     var q = typeInput.value.trim();
     clearTimeout(acTimer);
     if (q.length < 2) { closeDrop(); return; }
@@ -170,6 +173,7 @@
       turnover_days: num($('fTurnover')),
       weight_kg: num($('fWeight')),
       payout_deferral_days: Number($('fDeferral').value) || null,
+      new_fashion_seller: !$('fashionField').hidden && $('fNewSeller').checked ? true : null,
       target_margin_pct: num($('fTargetMargin')),
       target_roi_annual_pct: num($('fTargetRoi'))
     };
@@ -306,7 +310,106 @@
     });
   }
 
+  /* ---------- Result by Ozon tariff periods (periods come from the server) ---------- */
+  var MONTHS = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+  var MONTHS_LONG = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа',
+    'сентября', 'октября', 'ноября', 'декабря'];
+  var lastResult = null;
+  var lastRenderPayload = null;
+
+  function dateParts(s) {
+    var p = String(s || '').split('-');
+    return { y: p[0], m: Number(p[1]) - 1, d: Number(p[2]) };
+  }
+  function dateShort(s) { var p = dateParts(s); return p.d + ' ' + MONTHS[p.m] + ' ' + p.y; }
+  function dateLong(s) { var p = dateParts(s); return p.d + ' ' + MONTHS_LONG[p.m] + ' ' + p.y; }
+  function daysBetween(a, b) { return Math.max(1, Math.round((Date.parse(b) - Date.parse(a)) / 86400000)); }
+
+  var CHECK_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--lime-tx)"><path d="M20 6 9 17l-5-5"></path></svg>';
+
   function render(d, payload) {
+    lastResult = d;
+    lastRenderPayload = payload;
+    showPeriod(0);
+    resultEl.hidden = false;
+    resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function showPeriod(sel) {
+    var d = lastResult;
+    var box = $('periodsBox');
+    /* A server without periods (older release): no block, the plain result */
+    if (!d.periods || !d.periods.horizon_to) {
+      box.innerHTML = '';
+      $('periodSel').hidden = true;
+      renderBody(d, lastRenderPayload, true);
+      return;
+    }
+    var per = d.periods;
+    var items = per.items || [];
+    var head = '<div class="calc-periods__head"><h2 class="calc-block__title" data-tip="Ozon заранее публикует изменения тарифов. ' +
+      'Каждый период считается по правилам, которые в нём действуют">Прибыль по периодам</h2>' +
+      '<span class="calc-periods__asof">по правилам Ozon на ' + esc(dateLong(d.tariffs_actual_at)) + '</span></div>';
+
+    if (items.length < 2) {
+      box.innerHTML = head + '<div class="calc-psame">' + CHECK_ICON + '<div>' +
+        '<div class="calc-psame__main">Условия Ozon для этого товара не меняются до ' + esc(dateLong(per.horizon_to)) + '</div>' +
+        '<div class="calc-psame__sub">Прибыль с единицы — ' + rub(d.per_unit.profit) + ' на всём горизонте расчёта</div>' +
+        '</div></div>';
+      $('periodSel').hidden = true;
+      renderBody(d, lastRenderPayload, true);
+      return;
+    }
+
+    var start = items[0].from;
+    var end = per.horizon_to;
+    var bar = items.map(function (it, i) {
+      var to = it.to || end;
+      var cls = i === 0 ? 'now' : (it.profit_change < 0 ? 'down' : 'up');
+      return '<span class="' + cls + '" style="flex-grow:' + daysBetween(it.from, to) + '"></span>';
+    }).join('');
+    var dates = ['<span>' + esc(dateShort(start)) + '</span>'].concat(items.slice(1).map(function (it) {
+      return '<span>' + esc(dateShort(it.from)) + '</span>';
+    })).concat(['<span>' + esc(dateShort(end)) + '</span>']).join('');
+
+    var cards = items.map(function (it, i) {
+      var cap = i === 0 ? 'Сейчас' : 'С ' + dateLong(it.from);
+      var when = it.to ? (i === 0 ? 'до ' + dateShort(it.to) : dateShort(it.from) + ' — ' + dateShort(it.to)) : 'с ' + dateShort(it.from);
+      var delta = it.profit_change == null ? '' :
+        '<span class="calc-pcard__delta ' + (it.profit_change < 0 ? 'neg' : 'pos') + '">' +
+        (it.profit_change < 0 ? '−' : '+') + rub(Math.abs(it.profit_change)) + ' к сейчас</span>';
+      return '<button type="button" class="calc-pcard' + (i === sel ? ' on' : '') + '" data-period="' + i + '" aria-pressed="' + (i === sel) + '">' +
+        '<span class="calc-pcard__top"><span class="calc-pcard__cap">' + esc(cap) + '</span>' +
+        '<span class="calc-pcard__dates">' + esc(when) + '</span></span>' +
+        '<span class="calc-pcard__row"><span class="calc-pcard__profit ' + (it.per_unit.profit >= 0 ? 'pos' : 'neg') + '">' +
+        rub(it.per_unit.profit) + '</span><span class="calc-pcard__margin">с единицы · маржа ' + pct(it.per_unit.margin_pct) + '</span>' +
+        delta + '</span>' +
+        ((it.notes || []).length ? '<span class="calc-pcard__why">' + esc(it.notes.join('; ')) + '</span>' : '') +
+        '</button>';
+    }).join('');
+
+    box.innerHTML = head +
+      '<div class="calc-pline" aria-hidden="true"><div class="calc-pline__bar">' + bar + '</div>' +
+      '<div class="calc-pline__dates">' + dates + '</div></div>' +
+      '<div class="calc-pcards">' + cards + '</div>' +
+      '<p class="calc-periods__rest">Дальше до ' + esc(dateLong(end)) + ' условия Ozon для этого товара не меняются.</p>';
+
+    var cur = items[sel];
+    $('periodSelTitle').textContent = sel === 0 ? 'Расчёт: сейчас' : 'Расчёт: с ' + dateLong(cur.from);
+    $('periodSelChip').textContent = cur.to ? (sel === 0 ? 'до ' + dateShort(cur.to) : dateShort(cur.from) + ' — ' + dateShort(cur.to)) : 'с ' + dateShort(cur.from);
+    $('periodSel').hidden = false;
+
+    /* The first period is the full result (control points, batch sums); later ones carry their own numbers */
+    renderBody(sel === 0 ? d : { per_unit: cur.per_unit, waterfall: cur.waterfall }, lastRenderPayload, sel === 0);
+  }
+
+  $('periodsBox').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-period]');
+    if (b && lastResult) showPeriod(Number(b.getAttribute('data-period')));
+  });
+
+  function renderBody(d, payload, isCurrent) {
     var pu = d.per_unit;
     var posNeg = function (v) { return v >= 0 ? 'pos' : 'neg'; };
     var turnoverDays = (d.targets && d.targets.price_for_roi_annual ? d.targets.price_for_roi_annual.turnover_days : payload.turnover_days) || 30;
@@ -453,8 +556,7 @@
     }
 
     $('targetsGrid').innerHTML = cards.join('');
-
-    resultEl.hidden = false;
-    resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    /* Control points are solved for today's tariffs only */
+    $('targetsBlock').hidden = !isCurrent;
   }
 })();
