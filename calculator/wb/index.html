@@ -254,7 +254,7 @@
               </div>
               <div class="calc-field">
                 <label class="calc-label" for="fBuyout" data-tip="Доля заказов, которые покупатели выкупают. За невыкуп WB берёт доставку в обе стороны">Выкуп, %</label>
-                <input class="calc-input" id="fBuyout" type="number" min="1" max="100" step="any" value="80">
+                <input class="calc-input" id="fBuyout" type="number" min="1" max="100" step="any" value="65">
               </div>
               <div class="calc-field">
                 <label class="calc-label" for="fReturns">Возвраты после выкупа, %</label>
@@ -383,8 +383,8 @@
           от 23 до 32&nbsp;₽, от 1 литра — 46&nbsp;₽ за первый литр и 14&nbsp;₽ за каждый следующий.
           Сумма умножается на коэффициент склада — сейчас он единый для складов России, 170%.</p>
         <p><strong>Невыкупы и возвраты</strong> — скрытая статья расходов: WB берёт доставку до покупателя
-          и обратную доставку на склад, без коэффициента склада. При выкупе 80% каждая пятая отправка ложится
-          расходом на проданные единицы.</p>
+          и обратную доставку на склад, без коэффициента склада. У продавцов WB выкупается в среднем 60–70% заказов: каждая третья отправка ложится расходом на проданные
+          единицы. Калькулятор подставляет фактический выкуп вашего предмета.</p>
         <p><strong>Хранение</strong> на складе WB — 0,08&nbsp;₽ за литр в день с коэффициентом склада,
           с первого дня. Поэтому оборот товара прямо влияет на прибыль.</p>
 
@@ -486,7 +486,7 @@
     </div>
   </footer>
 
-  <script src="/assets/calc-wb.js?v=20261205" defer></script>
+  <script src="/assets/calc-wb.js?v=20261205b" defer></script>
   <script src="/assets/track.js?v=20261120" defer></script>
   <script src="/assets/promo.js?v=2026120101" defer></script>
 </body>

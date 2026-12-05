@@ -67,11 +67,24 @@
     return parts.join(' · ');
   }
 
+  /* The subject's fact buyout (server: subject → category → all WB shops) fills the field until the visitor edits it */
+  var buyoutTouched = false;
+  $('fBuyout').addEventListener('input', function () { buyoutTouched = true; });
+  function fillBuyout() {
+    var b = chosen && chosen.default_buyout_pct;
+    var v = b && b[$('fModel').value === 'fbs' ? 'fbs' : 'fbw'];
+    if (v == null || buyoutTouched) return;
+    $('fBuyout').value = v;
+    var label = document.querySelector('label[for="fBuyout"]');
+    if (label) label.setAttribute('data-tip', 'Доля заказов, которые покупатели выкупают. Подставлен фактический выкуп по предмету «' + chosen.name + '» у продавцов WB — ' + v + '%');
+  }
+
   function choose(s) {
     chosen = s;
     typeInput.value = s.name;
     typeField.classList.add('ok');
     $('typeHint').textContent = subjectHint(s);
+    fillBuyout();
     closeDrop();
   }
 
@@ -174,6 +187,7 @@
   $('fModel').addEventListener('change', function () {
     var v = $('fModel').value;
     $('ownDeliveryField').hidden = v !== 'dbs';
+    fillBuyout();
   });
 
   var taxRegime = $('fTaxRegime');
@@ -197,7 +211,9 @@
 
   function buildPayload() {
     var p = { subject_id: chosen ? chosen.id : null, mode: mode(), model: $('fModel').value, tax_regime: taxRegime.value, oversize: $('fOversize').checked };
+    /* An untouched buyout field is left to the server: it picks the fact buyout of the subject for each model it compares */
     Object.keys(FIELDS).forEach(function (k) { p[k] = num($(FIELDS[k])); });
+    if (!buyoutTouched) delete p.buyout_pct;
     if (p.mode === 'profit') { delete p.target_margin_pct; } else { delete p.price; }
     if (p.mode === 'profit') p.target_margin_pct = num($('fTargetMargin'));
     if (p.volume_l && p.volume_l > 0) { delete p.length_cm; delete p.width_cm; delete p.height_cm; } else { delete p.volume_l; }
@@ -233,6 +249,7 @@
       var v = q.get(k);
       if (v !== null && isFinite(parseFloat(v))) $(FIELDS[k]).value = v;
     });
+    if (q.get('buyout_pct') !== null) buyoutTouched = true;
     if (q.get('mode') === 'price') document.querySelector('input[name="calcMode"][value="price"]').checked = true;
     if (MODEL_NAMES[q.get('model')]) $('fModel').value = q.get('model');
     if (TAX_DEFAULTS[q.get('tax_regime')] != null || q.get('tax_regime') === 'none') taxRegime.value = q.get('tax_regime');
@@ -355,11 +372,13 @@
         inp.solved_price != null ? 'маржа ' + pct(payload.target_margin_pct) : 'прибыль = 0',
         inp.solved_price != null ? 'Цена с вашей скидкой, при которой маржа равна цели' : 'Цена, ниже которой товар в убытке');
 
+    if (!buyoutTouched) $('fBuyout').value = inp.buyout_pct; /* show the buyout the server used */
     var meta = [esc(MODEL_NAMES[inp.model] || ''), 'объём ' + esc(fmtRub.format(inp.volume_l)) + ' л'];
     if (inp.model === 'fbw' || inp.model === 'fbs') {
       meta.push('доставка до покупателя ' + esc(rub(inp.delivery)) + ' за отправку (коэффициент склада ' + esc(fmtRub.format(inp.delivery_coef_pct)) + '%)');
     }
-    meta.push('на 100 заказов ' + esc(fmtRub.format(inp.buyout_pct)) + ' выкупов');
+    var BUYOUT_SRC = { subject: 'выкуп предмета у продавцов WB', parent: 'выкуп категории у продавцов WB', all: 'средний выкуп продавцов WB' };
+    meta.push('на 100 заказов ' + esc(fmtRub.format(inp.buyout_pct)) + ' выкупов' + (BUYOUT_SRC[inp.buyout_source] ? ' (' + BUYOUT_SRC[inp.buyout_source] + ')' : ''));
     $('calcMeta').innerHTML = meta.join(' · ');
     $('calcMeta').hidden = false;
 
