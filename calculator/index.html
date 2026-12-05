@@ -40,7 +40,7 @@
   <link rel="preload" href="/assets/fonts/geist-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/styles.css?v=20261123">
-  <link rel="stylesheet" href="/assets/calc.css?v=20260906">
+  <link rel="stylesheet" href="/assets/calc.css?v=20261205w">
 
   <!-- Structured data (Schema.org) -->
   <script type="application/ld+json">
@@ -147,7 +147,7 @@
           "name": "Сколько стоит логистика Ozon?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Базовый тариф зависит от объёма упаковки и цены товара: от 56 до 2 232 ₽ за отправление. Отдельно оплачивается доставка до места выдачи. Укажите габариты или объём — калькулятор подберёт тариф."
+            "text": "Базовый тариф зависит от объёма упаковки и цены товара: от 11 до 704 ₽ за отправление. Отдельно оплачивается доставка до места выдачи. Укажите габариты или объём — калькулятор подберёт тариф."
           }
         },
         {
@@ -337,6 +337,10 @@
 
       <!-- ===================== INTRO ===================== -->
       <section class="calc__intro" aria-label="О калькуляторе">
+        <nav class="calc-mp" aria-label="Площадка">
+          <a href="/calculator/" aria-current="page">Ozon</a>
+          <a href="/calculator/wb/" class="calc-mp__wb">Wildberries</a>
+        </nav>
         <div class="calc__eyebrow-row">
           <p class="eyebrow">расчётус · калькулятор юнит-экономики Ozon</p>
           <button type="button" class="calc-help-btn" id="calcHelpBtn"
@@ -480,6 +484,12 @@
                   <option value="168">168 дней — комиссия −3%</option>
                 </select>
               </div>
+              <div class="calc-field calc-field--check" id="fashionField" hidden>
+                <label class="calc-check" data-tip="Ozon берёт 27% за продажу Fashion-товаров с новых продавцов (кабинет и оферта с 01.10.2026) до 31.03.2027">
+                  <input type="checkbox" id="fNewSeller">
+                  <span>Я новый продавец на Ozon — зарегистрировался после 1 октября 2026</span>
+                </label>
+              </div>
             </div>
 
             <div class="calc-more__targets">
@@ -520,6 +530,13 @@
       <!-- ===================== RESULT ===================== -->
       <section class="calc-result" id="calcResult" hidden aria-label="Результат расчёта">
 
+        <div class="calc-periods" id="periodsBox"></div>
+
+        <div class="calc-psel" id="periodSel" hidden>
+          <h2 class="calc-block__title" id="periodSelTitle"></h2>
+          <span class="calc-psel__chip" id="periodSelChip"></span>
+        </div>
+
         <div class="calc-kpis" id="kpiGrid"></div>
 
         <div class="calc-meta" id="calcMeta"></div>
@@ -529,7 +546,7 @@
           <div class="calc-wf" id="waterfall"></div>
         </div>
 
-        <div class="calc-block">
+        <div class="calc-block" id="targetsBlock">
           <h2 class="calc-block__title">Контрольные точки</h2>
           <div class="calc-targets" id="targetsGrid"></div>
         </div>
@@ -556,7 +573,7 @@
           ставка от долей процента до 52%. На неё влияют схема продаж (FBO, FBO ПВЗ, FBS, rFBS) и ценовой
           диапазон: до 100&nbsp;₽, 100–300&nbsp;₽ и свыше 300&nbsp;₽.</p>
         <p><strong>Логистика</strong> считается по объёму упаковки в литрах: базовый тариф —
-          от 56 до 2&nbsp;232&nbsp;₽ за отправление. Добавляются доставка до места выдачи
+          от 11 до 704&nbsp;₽ за отправление. Добавляются доставка до места выдачи
           и эквайринг за приём оплаты.</p>
         <p><strong>Невыкупы и возвраты</strong> — скрытая статья расходов: за каждый невыкупленный
           или возвращённый заказ продавец платит логистику в обе стороны и обработку возврата.
@@ -588,7 +605,7 @@
         </details>
         <details class="calc-faq">
           <summary>Сколько стоит логистика Ozon?</summary>
-          <p>Базовый тариф зависит от объёма упаковки и цены товара: от 56 до 2&nbsp;232&nbsp;₽
+          <p>Базовый тариф зависит от объёма упаковки и цены товара: от 11 до 704&nbsp;₽
             за отправление. Отдельно оплачивается доставка до места выдачи. Укажите габариты
             или объём — калькулятор подберёт тариф.</p>
         </details>
@@ -735,7 +752,8 @@
 
       <nav class="footer__col" aria-label="Инструменты">
         <div class="footer__col-h">Инструменты</div>
-        <a href="/calculator/">Калькулятор прибыли</a>
+        <a href="/calculator/">Калькулятор прибыли Ozon</a>
+        <a href="/calculator/wb/">Калькулятор прибыли WB</a>
         <a href="/unit-ekonomika/">Юнит-экономика</a>
         <a href="/opiu/">Прибыли и убытки</a>
         <a href="/reklama/">Реклама и ДРР</a>
@@ -764,7 +782,7 @@
     </div>
   </footer>
 
-  <script src="/assets/calc.js?v=20261205b" defer></script>
+  <script src="/assets/calc.js?v=20261205c" defer></script>
   <script src="/assets/track.js?v=20261120" defer></script>
   <script src="/assets/promo.js?v=2026120101" defer></script>
 </body>
