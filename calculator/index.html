@@ -386,10 +386,19 @@
             <p class="calc-hint" id="typeHint"></p>
           </div>
 
+          <div class="calc-mode" role="radiogroup" aria-label="Что посчитать">
+            <label><input type="radio" name="calcMode" value="profit" checked> <span>Прибыль при моей цене</span></label>
+            <label><input type="radio" name="calcMode" value="price"> <span>Цену под целевую маржу</span></label>
+          </div>
+
           <div class="calc-row">
-            <div class="calc-field">
+            <div class="calc-field" id="priceField">
               <label class="calc-label" for="fPrice">Цена продажи, ₽ <span class="req">*</span></label>
               <input class="calc-input" id="fPrice" type="number" min="1" max="500000" step="any" inputmode="decimal">
+            </div>
+            <div class="calc-field" id="marginField" hidden>
+              <label class="calc-label" for="fMargin" data-tip="Доля цены, которая должна остаться вам после всех расходов и налога">Целевая маржа, % <span class="req">*</span></label>
+              <input class="calc-input" id="fMargin" type="number" min="1" max="95" step="any" inputmode="decimal" value="20">
             </div>
             <div class="calc-field">
               <label class="calc-label" for="fCost" data-tip="Закупка + доставка до склада, за единицу">Себестоимость, ₽ <span class="req">*</span></label>
@@ -551,8 +560,17 @@
           <div class="calc-targets" id="targetsGrid"></div>
         </div>
 
+        <div class="calc-block" id="batchBlock" hidden>
+          <h2 class="calc-block__title" id="batchTitle">Партия</h2>
+          <div class="calc-targets" id="batchGrid"></div>
+        </div>
+
         <div class="calc-export">
           <button type="button" class="btn btn--sm calc-export__btn" id="exportBtn">&#8595; Скачать расчёт (Excel)</button>
+          <button type="button" class="btn btn--sm calc-export__btn" id="shareBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>
+            <span>Поделиться ссылкой</span>
+          </button>
         </div>
 
         <div class="calc-cta">
@@ -782,7 +800,8 @@
     </div>
   </footer>
 
-  <script src="/assets/calc.js?v=20261205c" defer></script>
+  <script src="/assets/calc.js?v=20261206" defer></script>
+  <script src="/assets/calc-link.js?v=20261206" defer></script>
   <script src="/assets/track.js?v=20261120" defer></script>
   <script src="/assets/promo.js?v=2026120101" defer></script>
 </body>

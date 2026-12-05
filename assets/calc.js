@@ -160,8 +160,20 @@
     errBox.hidden = false;
   }
 
+  function calcMode() {
+    var r = document.querySelector('input[name="calcMode"]:checked');
+    return r ? r.value : 'profit';
+  }
+  function syncMode() {
+    var byMargin = calcMode() === 'price';
+    $('priceField').hidden = byMargin;
+    $('marginField').hidden = !byMargin;
+  }
+  document.querySelectorAll('input[name="calcMode"]').forEach(function (r) { r.addEventListener('change', syncMode); });
+
   function buildPayload() {
     var p = {
+      mode: calcMode(),
       price: num($('fPrice')),
       cost_price: num($('fCost')),
       product_type: (chosen ? chosen.product_type : typeInput.value).trim(),
@@ -177,7 +189,9 @@
       target_margin_pct: num($('fTargetMargin')),
       target_roi_annual_pct: num($('fTargetRoi'))
     };
-    if (chosen) p.category = chosen.category;
+    if (chosen && chosen.category) p.category = chosen.category;
+    /* «Цену под целевую маржу»: the server picks the price for the margin typed next to the cost */
+    if (p.mode === 'price') { delete p.price; p.target_margin_pct = num($('fMargin')); }
 
     var vol = num($('fVol'));
     if (vol && vol > 0) {
@@ -196,7 +210,8 @@
 
     var batch = num($('fBatch'));
     var batchDays = num($('fBatchDays'));
-    if (batch && batchDays) { p.batch_units = batch; p.target_turnover_days = batchDays; }
+    if (batch) p.batch_units = batch;
+    if (batch && batchDays) p.target_turnover_days = batchDays;
     var monthly = num($('fMonthly'));
     if (monthly && monthly > 0) p.target_monthly_profit = monthly;
 
@@ -206,7 +221,8 @@
   }
 
   function validate(p) {
-    if (!p.price || p.price < 1) return 'Укажите цену продажи.';
+    if (p.mode !== 'price' && (!p.price || p.price < 1)) return 'Укажите цену продажи.';
+    if (p.mode === 'price' && p.target_margin_pct == null) return 'Укажите целевую маржу.';
     if (p.cost_price == null) return 'Укажите себестоимость.';
     if (!p.product_type || p.product_type.length < 2) return 'Укажите тип товара и выберите его из подсказки.';
     var hasVol = p.volume_l && p.volume_l > 0;
@@ -242,6 +258,8 @@
         var b = res.body || {};
         if (b.error === 'product_type_not_found') {
           showError('Тип товара не найден в справочнике Ozon — начните вводить название и выберите вариант из подсказки.');
+        } else if (b.error === 'margin_unreachable') {
+          showError('Такую маржу не получить ни при какой цене до 500 000 ₽ — уменьшите цель или себестоимость.');
         } else if (b.error === 'tariffs_not_resolved') {
           showError('Не удалось подобрать тариф логистики — проверьте габариты или объём товара.');
         } else if (b.errors) {
@@ -330,7 +348,9 @@
 
   function render(d, payload) {
     lastResult = d;
-    lastRenderPayload = payload;
+    /* In the margin mode the price comes from the server: everything below compares against it */
+    lastRenderPayload = d.inputs && d.inputs.price ? Object.assign({}, payload, { price: d.inputs.price }) : payload;
+    renderBatch(d.batch);
     showPeriod(0);
     resultEl.hidden = false;
     resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -558,5 +578,47 @@
     $('targetsGrid').innerHTML = cards.join('');
     /* Control points are solved for today's tariffs only */
     $('targetsBlock').hidden = !isCurrent;
+    if ($('batchBlock')) $('batchBlock').hidden = !isCurrent || !lastResult || !lastResult.batch;
+    if (isCurrent && d.inputs && d.inputs.solved_price != null) {
+      $('calcMeta').innerHTML = 'Цена под маржу ' + esc(pct(payload.target_margin_pct)) + ': <b>' + esc(rub(d.inputs.solved_price)) + '</b>';
+      $('calcMeta').hidden = false;
+    }
   }
+
+  /* Batch sums come from the server (UnitCalcBatch); the page only lays them out */
+  function renderBatch(b) {
+    var block = $('batchBlock');
+    if (!block) return;
+    block.hidden = !b;
+    if (!b) return;
+    var cards = [];
+    if (b.units) {
+      $('batchTitle').textContent = 'Партия ' + fmtInt.format(b.units) + ' шт' + (b.days ? ' за ' + b.days + ' дн' : '');
+      cards.push(targetCard('Вложения в товар', esc(rub(b.investment)), false, '', '', 'Себестоимость × штук в партии'));
+      cards.push(targetCard('Выручка', esc(rub(b.revenue)), false, '', '', 'Цена × штук в партии'));
+      cards.push(targetCard('Прибыль с партии', esc(rub(b.profit)), false, '', b.profit >= 0 ? 'ok' : 'bad', 'Прибыль с единицы × штук в партии'));
+      if (b.roi_pct != null) cards.push(targetCard('ROI партии', esc(pct(b.roi_pct)), false, '', '', 'Прибыль партии ÷ вложения'));
+    } else {
+      $('batchTitle').textContent = 'Цель в месяц';
+    }
+    if (b.target_monthly_profit) {
+      cards.push(targetCard('Продавать в месяц', b.units_per_month != null ? fmtInt.format(b.units_per_month) + ' шт' : '—', b.units_per_month == null,
+        esc('чтобы зарабатывать ' + rub(b.target_monthly_profit)), '', 'Целевая прибыль ÷ прибыль с единицы'));
+    }
+    $('batchGrid').innerHTML = cards.join('');
+  }
+
+  /* Hooks for calc-link.js (share link): the last request, choosing a type, a run */
+  window.rsCalc = {
+    lastPayload: function () { return lastPayload; },
+    chosenType: function () { return chosen; },
+    setType: function (t) {
+      chosen = t;
+      typeInput.value = t.product_type;
+      typeField.classList.add('ok');
+      $('typeHint').textContent = t.category ? (t.main_category ? t.main_category + ' · ' : '') + t.category : '';
+    },
+    syncMode: syncMode,
+    submit: function () { form.requestSubmit(); }
+  };
 })();
