@@ -6,11 +6,12 @@
 (function () {
   'use strict';
 
-  /* API base: прод по умолчанию; ?api=… — для проверки на тест-стенде */
+  /* API base is fixed in production. The ?api= override exists only for a page served from
+     localhost: on raschetus.ru it would let a crafted link point the page at a foreign server. */
   var API = 'https://mp.raschetus.ru/api/v1';
   try {
     var qApi = new URLSearchParams(location.search).get('api');
-    if (qApi) API = qApi.replace(/\/+$/, '');
+    if (qApi && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) API = qApi.replace(/\/+$/, '');
   } catch (e) {}
 
   var $ = function (id) { return document.getElementById(id); };
@@ -41,6 +42,12 @@
   /* ---------- Форматирование ---------- */
   var fmtRub = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2, minimumFractionDigits: 0 });
   var fmtInt = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
+  /* Server text goes into innerHTML only escaped */
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
   function rub(v) { return fmtRub.format(v) + ' ₽'; }
   function pct(v) { return fmtRub.format(v) + '%'; }
   function num(el) {
@@ -313,7 +320,7 @@
         'Прибыль ÷ цена продажи × 100%. Какая доля цены остаётся вам') +
       kpiCard('ROI на вложенное', pct(pu.roi_pct), posNeg(pu.roi_pct), 'прибыль ÷ себестоимость',
         'Сколько приносит каждый вложенный в закупку рубль за один оборот') +
-      kpiCard('ROI годовых', pct(pu.roi_annual_pct), posNeg(pu.roi_annual_pct), 'при обороте ' + turnoverDays + ' дн',
+      kpiCard('ROI годовых', pct(pu.roi_annual_pct), posNeg(pu.roi_annual_pct), 'при обороте ' + fmtInt.format(turnoverDays) + ' дн',
         'ROI × (365 ÷ оборот в днях) — доходность вложенных денег в пересчёте на год');
 
     /* Meta — только цена покупателя при СПП */
@@ -352,7 +359,7 @@
       var pctText = row.pct != null ? fmtRub.format(row.pct) + '%' : '';
       var batchText = row.batch_value != null ? rub(row.batch_value) : '';
       return '<div class="calc-wf__row' + (isProfit ? ' total' : '') + '">' +
-        '<span class="calc-wf__label">' + row.label + '</span>' +
+        '<span class="calc-wf__label">' + esc(row.label) + '</span>' +
         '<span class="calc-wf__track"><span class="calc-wf__bar ' + barCls + '" style="width:' + w.toFixed(1) + '%"></span></span>' +
         '<span class="calc-wf__val ' + valCls + '">' + valText + '</span>' +
         '<span class="calc-wf__pct">' + pctText + '</span>' +
@@ -400,7 +407,7 @@
         var trOk = tr2.current_days <= tr2.max_days;
         cards.push(targetCard('Оборот для ' + pct(tr2.target_roi_annual_pct) + ' годовых',
           'до ' + fmtInt.format(tr2.max_days) + ' дн', false,
-          trOk ? 'у вас ' + tr2.current_days + ' дн ✓' : 'у вас ' + tr2.current_days + ' дн — медленнее',
+          trOk ? 'у вас ' + fmtInt.format(tr2.current_days) + ' дн ✓' : 'у вас ' + fmtInt.format(tr2.current_days) + ' дн — медленнее',
           trOk ? 'ok' : 'bad', trTip));
       } else {
         cards.push(targetCard('Оборот для ' + pct(tr2.target_roi_annual_pct) + ' годовых', '—', true,
