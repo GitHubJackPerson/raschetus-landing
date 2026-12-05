@@ -13,7 +13,13 @@
   </url>
   <url>
     <loc>https://raschetus.ru/calculator/</loc>
-    <lastmod>2026-09-05</lastmod>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://raschetus.ru/calculator/wb/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

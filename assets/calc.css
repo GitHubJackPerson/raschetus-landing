@@ -423,3 +423,53 @@ html, body { overflow-x: clip; }
 .calc-psel { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 14px; }
 .calc-psel .calc-block__title { margin-bottom: 0; }
 .calc-psel__chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--tint); color: var(--lime-tx); }
+
+/* ---------- Ozon | WB switch, WB-only blocks (/calculator/wb/) ---------- */
+.calc-mp { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 14px; border-radius: 12px; background: var(--soft); border: 1px solid var(--hair); }
+.calc-mp a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 9px; font-size: 14px; font-weight: 600; color: var(--tx2); text-decoration: none; }
+.calc-mp a:hover { color: var(--tx); }
+.calc-mp a[aria-current="page"] { background: var(--lime); color: var(--on-lime); font-weight: 700; }
+.calc-mp a.calc-mp__wb[aria-current="page"] { background: var(--wb); color: #0e1110; }
+
+.calc-lookup { margin-top: 8px; }
+.calc-lookup summary {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 40px;
+  padding: 8px 14px; border-radius: 999px; background: color-mix(in srgb, var(--wb) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--wb) 45%, transparent); color: var(--wb); font-size: 14px; font-weight: 700;
+}
+.calc-lookup summary::-webkit-details-marker { display: none; }
+.calc-lookup summary:focus-visible { outline: 2px solid var(--wb); outline-offset: 2px; }
+.calc-lookup__link { border-bottom: 1px dashed currentColor; }
+.calc-lookup__note { font-size: 12px; color: var(--tx2); font-weight: 600; }
+.calc-lookup__arrow { transition: transform .15s; }
+.calc-lookup[open] .calc-lookup__arrow { transform: rotate(180deg); }
+.calc-lookup__box {
+  margin-top: 8px; padding: 14px; border-radius: 14px; display: flex; flex-direction: column; gap: 8px;
+  background: color-mix(in srgb, var(--wb) 8%, transparent); border: 1px dashed color-mix(in srgb, var(--wb) 45%, transparent);
+}
+.calc-lookup__row { display: flex; gap: 8px; }
+.calc-lookup__row .calc-input { flex: 1; min-width: 0; }
+.calc-lookup__btn { flex: none; min-height: 44px; color: var(--wb); border: 1px solid var(--wb); background: transparent; }
+
+.calc-mode { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin: 4px 0 14px; border-radius: 12px; background: var(--soft); border: 1px solid var(--hair); }
+.calc-mode label { position: relative; cursor: pointer; }
+.calc-mode input { position: absolute; opacity: 0; pointer-events: none; }
+.calc-mode span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 9px; font-size: 14px; font-weight: 600; color: var(--tx2); }
+.calc-mode input:checked + span { background: var(--lime); color: var(--on-lime); font-weight: 700; }
+.calc-mode input:focus-visible + span { outline: 2px solid var(--lime); outline-offset: 2px; }
+
+.calc-models__wrap { overflow-x: auto; }
+.calc-models table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; }
+.calc-models th { text-align: right; font-weight: 600; color: var(--mut); padding: 8px 10px; font-size: 12.5px; }
+.calc-models td { text-align: right; padding: 11px 10px; border-top: 1px solid var(--hair); white-space: nowrap; }
+.calc-models th:first-child, .calc-models td:first-child { text-align: left; }
+.calc-models td:first-child { font-weight: 700; }
+.calc-models td.pos { color: var(--lime-tx); font-weight: 800; }
+.calc-models td.neg { color: var(--neg); font-weight: 800; }
+.calc-models tr.cur td { background: var(--soft); }
+.calc-models small { color: var(--mut); font-weight: 400; }
+.calc-models__best { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--tint); color: var(--lime-tx); margin-left: 6px; }
+.calc-note { margin: 18px 0 0; font-size: 13px; color: var(--mut); }
+.calc-export__btn { display: inline-flex; align-items: center; gap: 8px; }
+.calc-export { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 640px) { .calc-lookup__note { display: none; } }
