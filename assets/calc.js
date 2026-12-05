@@ -338,9 +338,16 @@
 
   function showPeriod(sel) {
     var d = lastResult;
-    var per = d.periods || { items: [] };
-    var items = per.items || [];
     var box = $('periodsBox');
+    /* A server without periods (older release): no block, the plain result */
+    if (!d.periods || !d.periods.horizon_to) {
+      box.innerHTML = '';
+      $('periodSel').hidden = true;
+      renderBody(d, lastRenderPayload, true);
+      return;
+    }
+    var per = d.periods;
+    var items = per.items || [];
     var head = '<div class="calc-periods__head"><h2 class="calc-block__title" data-tip="Ozon заранее публикует изменения тарифов. ' +
       'Каждый период считается по правилам, которые в нём действуют">Прибыль по периодам</h2>' +
       '<span class="calc-periods__asof">по правилам Ozon на ' + esc(dateLong(d.tariffs_actual_at)) + '</span></div>';
