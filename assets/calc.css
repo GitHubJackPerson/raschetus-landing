@@ -380,3 +380,46 @@ html, body { overflow-x: clip; }
 }
 .calc-export__btn:hover { color: var(--tx, #eef2ee); border-color: var(--lime-ink, #a9c811); }
 .calc-export__btn:disabled { opacity: .6; cursor: default; }
+
+/* ---------- Result by Ozon tariff periods ---------- */
+.calc-field[hidden], .calc-block[hidden], .calc-psel[hidden] { display: none; }
+.calc-periods { display: flex; flex-direction: column; gap: 14px; margin-bottom: clamp(22px, 3.5vw, 34px); }
+.calc-periods__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.calc-periods__head .calc-block__title { margin-bottom: 0; }
+.calc-periods__asof { font-size: 12.5px; color: var(--mut); }
+.calc-pline { display: flex; flex-direction: column; gap: 6px; }
+.calc-pline__bar { display: flex; height: 10px; border-radius: 6px; overflow: hidden; gap: 2px; }
+.calc-pline__bar span { flex-basis: 0; flex-shrink: 1; }
+.calc-pline__bar .now { background: var(--lime); }
+.calc-pline__bar .down { background: var(--neg); opacity: .75; }
+.calc-pline__bar .up { background: var(--cool); opacity: .75; }
+.calc-pline__dates { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--mut); }
+.calc-pcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.calc-pcard {
+  all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 10px;
+  padding: 16px 18px; border-radius: 14px; min-height: 44px;
+  background: var(--gr2); border: 1px solid var(--hair);
+}
+.calc-pcard:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+.calc-pcard.on { background: var(--tint); border-color: var(--lime); }
+.calc-pcard__top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.calc-pcard__cap { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--mut); }
+.calc-pcard.on .calc-pcard__cap { color: var(--lime-tx); }
+.calc-pcard__dates { font-size: 12px; color: var(--mut); }
+.calc-pcard__row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.calc-pcard__profit { font-size: clamp(20px, 2.4vw, 26px); font-weight: 800; letter-spacing: -0.01em; }
+.calc-pcard__profit.pos { color: var(--lime-tx); }
+.calc-pcard__profit.neg { color: var(--neg); }
+.calc-pcard__margin { font-size: 13px; color: var(--tx2); }
+.calc-pcard__delta { font-size: 13px; font-weight: 600; }
+.calc-pcard__delta.pos { color: var(--lime-tx); }
+.calc-pcard__delta.neg { color: var(--neg); }
+.calc-pcard__why { font-size: 13px; color: var(--tx2); line-height: 1.4; }
+.calc-periods__rest { font-size: 12.5px; color: var(--mut); }
+.calc-psame { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 14px; background: var(--gr2); border: 1px solid var(--hair); }
+.calc-psame svg { flex: none; }
+.calc-psame__main { font-size: 15px; font-weight: 600; }
+.calc-psame__sub { font-size: 13px; color: var(--tx2); margin-top: 4px; }
+.calc-psel { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 14px; }
+.calc-psel .calc-block__title { margin-bottom: 0; }
+.calc-psel__chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--tint); color: var(--lime-tx); }
