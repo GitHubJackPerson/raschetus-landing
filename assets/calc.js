@@ -129,12 +129,13 @@
   var taxRegime = $('fTaxRegime');
   var taxRate = $('fTaxRate');
   var vatRate = $('fVatRate');
-  var TAX_DEFAULTS = { usn_income: 6, usn_income_expense: 15, osno: 25 };
+  var TAX_DEFAULTS = { usn_income: 6, usn_income_expense: 15, ausn_income: 8, ausn_income_expense: 20, osno: 25 };
   taxRegime.addEventListener('change', function () {
     var r = taxRegime.value;
     var off = r === 'none';
     taxRate.disabled = off;
-    vatRate.disabled = off;
+    /* АУСН не платит НДС */
+    vatRate.disabled = off || r.indexOf('ausn') === 0;
     if (!off && TAX_DEFAULTS[r] != null) taxRate.value = TAX_DEFAULTS[r];
   });
 
@@ -160,7 +161,8 @@
       drr_pct: num($('fDrr')),
       spp_pct: num($('fSpp')),
       turnover_days: num($('fTurnover')),
-      insurance_enabled: $('fInsurance').checked,
+      weight_kg: num($('fWeight')),
+      payout_deferral_days: Number($('fDeferral').value) || null,
       target_margin_pct: num($('fTargetMargin')),
       target_roi_annual_pct: num($('fTargetRoi'))
     };
@@ -178,7 +180,7 @@
     if (taxRegime.value !== 'none') {
       p.tax_regime = taxRegime.value;
       p.tax_rate_pct = num(taxRate);
-      p.vat_rate_pct = num(vatRate);
+      if (!vatRate.disabled) p.vat_rate_pct = num(vatRate);
     }
 
     var batch = num($('fBatch'));
@@ -306,7 +308,7 @@
     $('kpiGrid').innerHTML =
       kpiCard('Прибыль с единицы', rub(pu.profit), posNeg(pu.profit),
         'после всех расходов' + (payload.tax_regime ? ' и налога' : ''),
-        'Цена минус все расходы: себестоимость, комиссия и логистика Ozon, невыкупы и возвраты, реклама, хранение, страхование' + (payload.tax_regime ? ', налог' : '')) +
+        'Цена минус все расходы: себестоимость, комиссия и логистика Ozon, невыкупы и возвраты, реклама, хранение' + (payload.tax_regime ? ', налог' : '')) +
       kpiCard('Маржинальность', pct(pu.margin_pct), posNeg(pu.margin_pct), 'от цены продажи',
         'Прибыль ÷ цена продажи × 100%. Какая доля цены остаётся вам') +
       kpiCard('ROI на вложенное', pct(pu.roi_pct), posNeg(pu.roi_pct), 'прибыль ÷ себестоимость',
@@ -316,7 +318,7 @@
 
     /* Meta — только цена покупателя при СПП */
     if (payload.spp_pct) {
-      $('calcMeta').innerHTML = 'Цена для покупателя (с СПП): <b>' + rub(pu.price_buyer) + '</b>';
+      $('calcMeta').innerHTML = 'Цена для покупателя (со скидкой Ozon): <b>' + rub(pu.price_buyer) + '</b>';
       $('calcMeta').hidden = false;
     } else {
       $('calcMeta').hidden = true;
@@ -426,7 +428,7 @@
     if (t.turnover && t.turnover.extra_day_cost_per_unit) {
       cards.push(targetCard('Лишний день оборота', rub(t.turnover.extra_day_cost_per_unit), false,
         'за единицу в день', '',
-        'Во сколько обходится каждый лишний день на складе: хранение, страхование и замороженные в товаре деньги'));
+        'Во сколько обходится каждый лишний день на складе: хранение и замороженные в товаре деньги'));
     }
 
     if (t.turnover && t.turnover.pace_for_turnover) {
