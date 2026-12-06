@@ -30,8 +30,8 @@
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Wildberries бесплатно до 31 декабря');
     bar.innerHTML = '<div class="bf-bar__in">'
-      + '<span class="bf-bar__long"><b>Wildberries бесплатно до 31 декабря:</b> подключите магазин WB, даже если у вас нет Ozon.</span>'
-      + '<span class="bf-bar__short"><b>WB бесплатно до 31.12</b> — даже без Ozon</span>'
+      + '<span class="bf-bar__long"><b>Wildberries бесплатно до 31 декабря:</b> подключите магазин WB.</span>'
+      + '<span class="bf-bar__short"><b>WB бесплатно до 31.12</b></span>'
       + '<a class="bf-bar__cta" data-cta="wb_bar" href="' + HREF + '">Подключить WB →</a>'
       + '</div>'
       + '<button class="bf-bar__x" type="button" aria-label="Закрыть">×</button>';
