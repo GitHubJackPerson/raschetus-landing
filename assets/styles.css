@@ -549,3 +549,52 @@ html.anim .msg--service .panel.show {
   .logo__word { height: 22px; }
   .logo__badge { width: 30px; height: 30px; }
 }
+
+/* ============================================================
+   HEADER NAV (free calculators) and calculator promo plate
+   ============================================================ */
+/* <details> keeps the menu working without JS: tap toggles it; hover opens it on desktop. */
+.hnav { position: relative; flex-shrink: 0; }
+.hnav > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px;
+  height: 32px; padding: 0 10px; border-radius: 8px;
+  font-size: 14px; font-weight: 600; color: var(--tx2);
+  transition: color .15s ease, background .15s ease;
+}
+.hnav > summary::-webkit-details-marker { display: none; }
+.hnav > summary:hover, .hnav[open] > summary { color: var(--lime-tx); background: var(--soft); }
+.hnav__ic { display: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hnav__caret { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .15s ease; }
+.hnav[open] .hnav__caret { transform: rotate(180deg); }
+.hnav__menu {
+  display: none; position: absolute; top: 100%; right: 0; margin-top: 6px; min-width: 210px; z-index: 50;
+  padding: 6px; background: var(--gr2); border: 1px solid var(--hair2); border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+}
+.hnav[open] .hnav__menu { display: block; }
+/* Bridge the gap so the pointer can travel from the label to the menu (hover opens it in nav.js). */
+.hnav[open]::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 8px; }
+.hnav__menu a { display: block; padding: 9px 12px; border-radius: 7px; font-size: 14px; font-weight: 600; color: var(--tx); }
+.hnav__menu a:hover { background: var(--tint); color: var(--tx); }
+.hnav__menu small { display: block; font-size: 12px; font-weight: 400; color: var(--mut); margin-top: 1px; }
+.btn--line { background: transparent; color: var(--tx); box-shadow: inset 0 0 0 1px var(--hair2); }
+.btn--line:hover { color: var(--lime-tx); box-shadow: inset 0 0 0 1px var(--lime-tx); }
+
+.calc-plate {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 20px;
+  margin-top: clamp(26px, 4vw, 44px); max-width: 74ch; padding: 18px 20px;
+  background: var(--tint); border: 1px solid var(--tint2); border-radius: 12px;
+}
+.calc-plate__t { font-size: 17px; font-weight: 700; color: var(--tx); line-height: 1.3; }
+.calc-plate__s { font-size: 14px; color: var(--tx2); margin-top: 3px; }
+
+@media (max-width: 560px) {
+  /* The label does not fit next to the logo and the signup button: show an icon instead. */
+  .hnav__lbl, .hnav__caret { display: none; }
+  .hnav__ic { display: block; }
+  .hnav > summary { width: 32px; padding: 0; justify-content: center; border: 1px solid var(--hair2); }
+  .hnav__menu { right: -60px; }
+  .day-strip__inner { gap: 8px; }
+}
+@media (max-width: 360px) { .day-strip .btn--sm { padding: 10px 10px; letter-spacing: .06em; } }
+@media (max-width: 340px) { .day-strip__inner { gap: 6px; padding-inline: 12px; } .day-strip .logo__word { height: 17px; } }

@@ -115,7 +115,7 @@ def head(title, desc, url, og_title, og_desc, image, ld, extra_css, keywords, og
 
   <link rel="preload" href="/assets/fonts/geist-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/styles.css?v=20261123">
+  <link rel="stylesheet" href="/assets/styles.css?v=2026120601">
 
   <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=2)}
