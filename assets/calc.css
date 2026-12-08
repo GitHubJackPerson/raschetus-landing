@@ -473,3 +473,26 @@ html, body { overflow-x: clip; }
 .calc-export__btn { display: inline-flex; align-items: center; gap: 8px; }
 .calc-export { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 640px) { .calc-lookup__note { display: none; } }
+
+/* ---- «По вашим данным»: offer of the AI assistant under the result ---- */
+.calc-ai {
+  margin-top: clamp(26px, 4vw, 40px);
+  background: var(--tint);
+  border: 1px solid var(--tint2);
+  border-radius: 16px;
+  padding: clamp(20px, 3.5vw, 34px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(18px, 3vw, 34px);
+  align-items: center;
+}
+.calc-ai__kicker { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--lime-tx); margin-bottom: 8px; }
+.calc-ai__title { font-size: clamp(18px, 2.4vw, 23px); font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+.calc-ai__sub { color: var(--tx2); font-size: 14px; line-height: 1.55; margin-bottom: 14px; }
+.calc-ai__qs { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.calc-ai__qs li { font-size: 13.5px; line-height: 1.4; padding: 9px 12px; border-radius: 12px 12px 12px 4px; background: var(--gr2); border: 1px solid var(--hair); color: var(--tx); }
+.calc-ai__media .rp { border-radius: 12px; overflow: hidden; }
+@media (max-width: 760px) {
+  .calc-ai { grid-template-columns: 1fr; }
+  .calc-ai__media { order: -1; }
+}
