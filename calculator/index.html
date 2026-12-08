@@ -40,7 +40,8 @@
   <link rel="preload" href="/assets/fonts/geist-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/styles.css?v=2026120601">
-  <link rel="stylesheet" href="/assets/calc.css?v=20261205w">
+  <link rel="stylesheet" href="/assets/player.css?v=20260913">
+  <link rel="stylesheet" href="/assets/calc.css?v=20261208a">
 
   <!-- Structured data (Schema.org) -->
   <script type="application/ld+json">
@@ -581,10 +582,21 @@
           </button>
         </div>
 
-        <div class="calc-cta">
-          <p class="calc-cta__title">Это прогноз. А сколько вы зарабатываете на самом деле?</p>
-          <p class="calc-cta__sub">Подключите магазин — Расчётус покажет фактическую прибыль по каждому товару.</p>
-          <a href="https://mp.raschetus.ru/register" class="btn btn--lime btn--lg" data-cta="connect">Подключить бесплатно — 5 дней</a>
+        <div class="calc-ai" id="calcAi">
+          <div class="calc-ai__text">
+            <p class="calc-ai__kicker">ИИ Ассистент</p>
+            <p class="calc-ai__title">Посчитайте по своим расходам</p>
+            <p class="calc-ai__sub">Подключите магазин и спросите ИИ Ассистента своими словами.</p>
+            <ul class="calc-ai__qs" aria-label="Примеры вопросов">
+              <li>Какую цену поставить, чтобы товар приносил 15%?</li>
+              <li>При каком ДРР товар выйдет в ноль?</li>
+              <li>Поставщик поднял закупку на 10% — что будет с прибылью?</li>
+            </ul>
+            <a href="https://mp.raschetus.ru/register?utm_source=site&amp;utm_medium=calculator&amp;utm_campaign=calculator_ozon&amp;utm_content=ai" class="btn btn--lime btn--lg" data-cta="calc_ai_connect">Подключить бесплатно — 5 дней</a>
+          </div>
+          <div class="calc-ai__media">
+            <div class="rp" data-src="https://raschetus.ru/docs/video/ai-team/ai-price-20261208.mp4" data-poster="https://raschetus.ru/docs/video/ai-team/ai-price-20261208.jpg" data-captions="https://raschetus.ru/docs/video/ai-team/ai-price-20261208.vtt" data-title="Цена под нужную прибыль с ИИ Ассистентом"></div>
+          </div>
         </div>
       </section>
 
@@ -810,6 +822,7 @@
 
   <script src="/assets/calc.js?v=20261206" defer></script>
   <script src="/assets/calc-link.js?v=20261206" defer></script>
+  <script src="/assets/player.js?v=20260913" defer></script>
   <script src="/assets/track.js?v=20261120" defer></script>
   <script src="/assets/nav.js?v=2026120601" defer></script>
   <script src="/assets/promo.js?v=2026120601" defer></script>
