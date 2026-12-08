@@ -496,3 +496,9 @@ html, body { overflow-x: clip; }
   .calc-ai { grid-template-columns: 1fr; }
   .calc-ai__media { order: -1; }
 }
+
+/* ---- FAQ: six main questions on view, the rest behind «Все вопросы» (kept in the page for search) ---- */
+.calc-faq--extra { display: none; }
+.faq-all .calc-faq--extra { display: block; }
+.calc-faq-more { margin-top: 4px; background: none; border: 1px solid var(--hair); border-radius: 10px; color: var(--tx); font: inherit; font-size: 14px; font-weight: 600; padding: 11px 16px; cursor: pointer; width: 100%; }
+.calc-faq-more:hover { border-color: var(--lime); }
