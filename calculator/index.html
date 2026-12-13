@@ -446,6 +446,10 @@
                   <option value="fbo_fresh">FBO Fresh</option>
                 </select>
               </div>
+              <div class="calc-field" id="handoverField" hidden>
+                <label class="calc-label" for="fHandover" data-tip="Сколько часов проходит от окончания приёма заказов до отгрузки — как в настройках склада FBS. С 18.01.2027 Ozon берёт сбор, если больше 6 часов: 0,25% цены за каждый час, до 3%">Время на отгрузку, ч</label>
+                <input class="calc-input" id="fHandover" type="number" min="0" max="240" step="0.5" inputmode="decimal" placeholder="до 6">
+              </div>
               <div class="calc-field">
                 <label class="calc-label" for="fBuyout" data-tip="Доля заказов, которые покупатели выкупают. При выборе типа товара подставим медианное значение для этого типа">Выкуп, %</label>
                 <input class="calc-input" id="fBuyout" type="number" min="1" max="100" step="any" value="85">
@@ -822,8 +826,8 @@
   </footer>
 
   <script>(function(){var b=document.getElementById('faqMore');if(!b)return;b.addEventListener('click',function(){document.body.classList.add('faq-all');b.remove();});})();</script>
-  <script src="/assets/calc.js?v=20261206" defer></script>
-  <script src="/assets/calc-link.js?v=20261206" defer></script>
+  <script src="/assets/calc.js?v=20261212" defer></script>
+  <script src="/assets/calc-link.js?v=20261212" defer></script>
   <script src="/assets/player.js?v=20260913" defer></script>
   <script src="/assets/track.js?v=20261120" defer></script>
   <script src="/assets/nav.js?v=2026120601" defer></script>

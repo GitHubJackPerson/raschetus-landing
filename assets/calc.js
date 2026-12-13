@@ -171,6 +171,10 @@
   }
   document.querySelectorAll('input[name="calcMode"]').forEach(function (r) { r.addEventListener('change', syncMode); });
 
+  /* The handover time matters for FBS only */
+  function syncScheme() { $('handoverField').hidden = $('fScheme').value !== 'fbs'; }
+  $('fScheme').addEventListener('change', syncScheme);
+
   function buildPayload() {
     var p = {
       mode: calcMode(),
@@ -184,6 +188,7 @@
       spp_pct: num($('fSpp')),
       turnover_days: num($('fTurnover')),
       weight_kg: num($('fWeight')),
+      handover_hours: $('fScheme').value === 'fbs' ? num($('fHandover')) : null,
       payout_deferral_days: Number($('fDeferral').value) || null,
       new_fashion_seller: !$('fashionField').hidden && $('fNewSeller').checked ? true : null,
       target_margin_pct: num($('fTargetMargin')),

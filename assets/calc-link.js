@@ -13,7 +13,7 @@
   /* Request key → form field. target_margin_pct goes to fMargin in the margin mode, else to fTargetMargin */
   var NUMBERS = { price: 'fPrice', cost_price: 'fCost', length_cm: 'fLen', width_cm: 'fWid', height_cm: 'fHei', volume_l: 'fVol',
     buyout_pct: 'fBuyout', returns_pct: 'fReturns', drr_pct: 'fDrr', spp_pct: 'fSpp', turnover_days: 'fTurnover',
-    weight_kg: 'fWeight', tax_rate_pct: 'fTaxRate', vat_rate_pct: 'fVatRate', target_roi_annual_pct: 'fTargetRoi',
+    weight_kg: 'fWeight', handover_hours: 'fHandover', tax_rate_pct: 'fTaxRate', vat_rate_pct: 'fVatRate', target_roi_annual_pct: 'fTargetRoi',
     batch_units: 'fBatch', target_turnover_days: 'fBatchDays', target_monthly_profit: 'fMonthly' };
   var SELECTS = { scheme: 'fScheme', payout_deferral_days: 'fDeferral', tax_regime: 'fTaxRegime' };
   var TEXTS = ['product_type', 'category', 'mode', 'new_fashion_seller'];
@@ -46,6 +46,7 @@
     setSelect($('fTaxRegime'), q.get('tax_regime'));
     $('fTaxRegime').dispatchEvent(new Event('change'));
     setSelect($('fScheme'), q.get('scheme'));
+    $('fScheme').dispatchEvent(new Event('change'));
     setSelect($('fDeferral'), q.get('payout_deferral_days'));
     Object.keys(NUMBERS).forEach(function (k) {
       var v = q.get(k);
