@@ -74,7 +74,7 @@
     var page = window.location.pathname;
     try {
       window.ym(COUNTER, 'reachGoal', 'cta_click', { cta: cta, page: page });
-      if (cta === 'connect') window.ym(COUNTER, 'reachGoal', 'signup_click', { page: page });
+      if (cta === 'connect' || cta === 'calc_offer') window.ym(COUNTER, 'reachGoal', 'signup_click', { page: page });
     } catch (e) { /* analytics must not block navigation */ }
   }, true);
 })();

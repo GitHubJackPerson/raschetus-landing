@@ -357,6 +357,7 @@
     lastRenderPayload = d.inputs && d.inputs.price ? Object.assign({}, payload, { price: d.inputs.price }) : payload;
     renderBatch(d.batch);
     showPeriod(0);
+    window.renderCalcOffer($('calcOffer'), d.per_unit && d.per_unit.profit, 'ozon');
     resultEl.hidden = false;
     resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }

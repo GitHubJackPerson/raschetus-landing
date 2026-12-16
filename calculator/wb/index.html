@@ -41,7 +41,7 @@
   <link rel="preload" href="/assets/fonts/geist-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/styles.css?v=2026120601">
-  <link rel="stylesheet" href="/assets/calc.css?v=20261205w">
+  <link rel="stylesheet" href="/assets/calc.css?v=20261216">
 
   <!-- Structured data (Schema.org) -->
   <script type="application/ld+json">
@@ -340,6 +340,17 @@
 
         <div class="calc-kpis" id="kpiGrid"></div>
 
+        <div class="calc-offer" id="calcOffer" hidden>
+          <div class="calc-offer__text">
+            <p class="calc-offer__title"></p>
+            <p class="calc-offer__sub"></p>
+          </div>
+          <div class="calc-offer__action">
+            <a href="https://mp.raschetus.ru/register?utm_source=site&amp;utm_medium=calculator&amp;utm_campaign=calculator_wb&amp;utm_content=offer" class="btn btn--lime btn--lg calc-offer__btn" data-cta="calc_offer">Подключить магазин</a>
+            <p class="calc-offer__note"></p>
+          </div>
+        </div>
+
         <div class="calc-meta" id="calcMeta"></div>
 
         <div class="calc-block">
@@ -372,11 +383,6 @@
           </button>
         </div>
 
-        <div class="calc-cta">
-          <p class="calc-cta__title">Это прогноз. А сколько вы зарабатываете на WB на самом деле?</p>
-          <p class="calc-cta__sub">Подключите магазин WB — Расчётус покажет фактическую прибыль по каждому товару.</p>
-          <a href="https://mp.raschetus.ru/register?utm_source=site&amp;utm_medium=calculator&amp;utm_campaign=calculator_wb" class="btn btn--lime btn--lg" data-cta="connect">Подключить WB</a>
-        </div>
       </section>
 
       <!-- ===================== SEO CONTENT ===================== -->
@@ -495,8 +501,9 @@
     </div>
   </footer>
 
-  <script src="/assets/calc-wb.js?v=20261205b" defer></script>
-  <script src="/assets/track.js?v=20261120" defer></script>
+  <script src="/assets/calc-offer.js?v=20261216" defer></script>
+  <script src="/assets/calc-wb.js?v=20261216" defer></script>
+  <script src="/assets/track.js?v=20261216" defer></script>
   <script src="/assets/nav.js?v=2026120601" defer></script>
   <script src="/assets/promo.js?v=2026120601" defer></script>
 </body>

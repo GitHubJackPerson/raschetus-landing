@@ -41,7 +41,7 @@
   <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/styles.css?v=2026120601">
   <link rel="stylesheet" href="/assets/player.css?v=20260913">
-  <link rel="stylesheet" href="/assets/calc.css?v=20261208b">
+  <link rel="stylesheet" href="/assets/calc.css?v=20261216">
 
   <!-- Structured data (Schema.org) -->
   <script type="application/ld+json">
@@ -554,6 +554,17 @@
 
         <div class="calc-periods" id="periodsBox"></div>
 
+        <div class="calc-offer" id="calcOffer" hidden>
+          <div class="calc-offer__text">
+            <p class="calc-offer__title"></p>
+            <p class="calc-offer__sub"></p>
+          </div>
+          <div class="calc-offer__action">
+            <a href="https://mp.raschetus.ru/register?utm_source=site&amp;utm_medium=calculator&amp;utm_campaign=calculator_ozon&amp;utm_content=offer" class="btn btn--lime btn--lg calc-offer__btn" data-cta="calc_offer">Подключить магазин</a>
+            <p class="calc-offer__note"></p>
+          </div>
+        </div>
+
         <div class="calc-psel" id="periodSel" hidden>
           <h2 class="calc-block__title" id="periodSelTitle"></h2>
           <span class="calc-psel__chip" id="periodSelChip"></span>
@@ -826,10 +837,11 @@
   </footer>
 
   <script>(function(){var b=document.getElementById('faqMore');if(!b)return;b.addEventListener('click',function(){document.body.classList.add('faq-all');b.remove();});})();</script>
-  <script src="/assets/calc.js?v=20261212" defer></script>
+  <script src="/assets/calc-offer.js?v=20261216" defer></script>
+  <script src="/assets/calc.js?v=20261216" defer></script>
   <script src="/assets/calc-link.js?v=20261212" defer></script>
   <script src="/assets/player.js?v=20260913" defer></script>
-  <script src="/assets/track.js?v=20261120" defer></script>
+  <script src="/assets/track.js?v=20261216" defer></script>
   <script src="/assets/nav.js?v=2026120601" defer></script>
   <script src="/assets/promo.js?v=2026120601" defer></script>
 </body>

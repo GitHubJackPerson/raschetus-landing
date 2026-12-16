@@ -456,6 +456,8 @@
       $('batchGrid').innerHTML = bc.join('');
     }
 
+    window.renderCalcOffer($('calcOffer'), pu.profit, 'wb');
+
     var res = $('calcResult');
     res.hidden = false;
     res.scrollIntoView({ behavior: 'smooth', block: 'start' });
