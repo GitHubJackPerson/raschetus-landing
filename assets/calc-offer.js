@@ -8,7 +8,7 @@
 
   function texts(profit, isWb) {
     var source = isWb ? 'из ваших отчётов WB' : 'из ваших начислений Ozon';
-    var amount = fmt.format(Math.abs(profit)) + ' ₽';
+    var amount = fmt.format(Math.abs(profit)) + '\u00a0₽';
     if (profit <= -0.5) {
       return {
         kind: 'loss',
