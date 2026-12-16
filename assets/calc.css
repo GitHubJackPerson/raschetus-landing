@@ -209,7 +209,7 @@ select.calc-input {
 }
 
 /* ---- Result ---- */
-.calc-result { margin-top: clamp(24px, 4vw, 40px); }
+.calc-result { margin-top: clamp(24px, 4vw, 40px); scroll-margin-top: 72px; } /* clears the sticky header */
 
 .calc-kpis {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
@@ -283,19 +283,6 @@ select.calc-input {
 .calc-target__status { font-size: 11.5px; line-height: 1.35; color: var(--mut); margin-top: auto; }
 .calc-target__status.ok { color: var(--lime-tx); }
 .calc-target__status.bad { color: var(--neg); }
-
-/* ---- CTA ---- */
-.calc-cta {
-  margin-top: clamp(26px, 4vw, 40px);
-  background: var(--tint);
-  border: 1px solid var(--tint2);
-  border-radius: 16px;
-  padding: clamp(20px, 3.5vw, 34px);
-  text-align: center;
-}
-.calc-cta__title { font-size: clamp(18px, 2.4vw, 23px); font-weight: 800; margin-bottom: 8px; }
-.calc-cta__sub { color: var(--tx2); font-size: 14px; margin: 0 auto 18px; }
-.calc-cta__note { display: block; margin-top: 10px; font-size: 12px; color: var(--mut); }
 
 /* ---- SEO-справка + FAQ ---- */
 .calc-seo { margin-top: clamp(34px, 5vw, 56px); border-top: 1px solid var(--hair); padding-top: clamp(24px, 4vw, 38px); }
@@ -502,3 +489,22 @@ html, body { overflow-x: clip; }
 .faq-all .calc-faq--extra { display: block; }
 .calc-faq-more { margin-top: 4px; background: none; border: 1px solid var(--hair); border-radius: 10px; color: var(--tx); font: inherit; font-size: 14px; font-weight: 600; padding: 11px 16px; cursor: pointer; width: 100%; }
 .calc-faq-more:hover { border-color: var(--lime); }
+
+/* ---- Signup offer under the profit (calc-offer.js) ---- */
+.calc-offer {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px 28px;
+  margin: 14px 0; padding: 20px 22px;
+  background: color-mix(in srgb, var(--lime) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--lime) 34%, transparent);
+  border-radius: 16px;
+}
+.calc-offer[hidden] { display: none; }
+.calc-offer__text { min-width: 0; }
+.calc-offer__title { font-size: clamp(18px, 2.2vw, 21px); font-weight: 800; line-height: 1.25; text-wrap: balance; }
+.calc-offer__sub { margin-top: 6px; max-width: 62ch; font-size: 14px; line-height: 1.45; color: var(--tx2); }
+.calc-offer__action { flex-shrink: 0; text-align: center; }
+.calc-offer__btn { display: block; white-space: nowrap; }
+.calc-offer__note { margin-top: 9px; font-size: 12px; color: var(--tx2); }
+@media (max-width: 760px) {
+  .calc-offer { flex-direction: column; align-items: stretch; gap: 14px; padding: 18px; }
+}
