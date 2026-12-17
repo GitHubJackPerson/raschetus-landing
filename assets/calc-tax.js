@@ -398,9 +398,9 @@
       return '<div class="calc-target"><span class="calc-target__cap">' + esc(cap) + '</span><span class="calc-target__value">' + esc(short(value)) + '</span>' +
         '<span class="calc-target__status ' + (diff > 0 ? 'bad' : (diff < 0 ? 'ok' : '')) + '">' + esc(status) + '</span></div>';
     }
-    var html = card('Сейчас, УСН ' + fmtDec.format(w.rate_pct) + '%', w.total, null) +
-      card('В 2027-м, если ничего не менять', w.same_object.total, w.same_object.diff);
-    if (w.best.title !== w.same_object.title) html += card('В 2027-м на ' + w.best.title, w.best.total, w.best.diff);
+    var html = card('2026, УСН ' + fmtDec.format(w.rate_pct) + '%', w.total, null) +
+      card('2027, если ничего не менять', w.same_object.total, w.same_object.diff);
+    if (w.best.title !== w.same_object.title) html += card('2027, ' + w.best.title, w.best.total, w.best.diff);
     $('taxWas').innerHTML = html;
   }
 
