@@ -17,7 +17,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Расчётус">
   <meta property="og:title" content="Калькулятор налогов селлера 2027: УСН, АУСН, НДС, ОСНО">
-  <meta property="og:description" content="Какой налоговый режим дешевле для вашего магазина в 2027 году: все варианты с НДС и взносами, граница по документам и сроки.">
+  <meta property="og:description" content="Какой налоговый режим выгоднее для вашего магазина в 2027 году: все варианты с НДС и взносами, граница по документам и сроки.">
   <meta property="og:url" content="https://raschetus.ru/calculator/nalogi/">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:image" content="https://raschetus.ru/assets/img/og/calculator-nalogi.png">
@@ -42,7 +42,7 @@
   <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/styles.css?v=2026120601">
   <link rel="stylesheet" href="/assets/calc.css?v=20261216">
-  <link rel="stylesheet" href="/assets/calc-tax.css?v=20261217">
+  <link rel="stylesheet" href="/assets/calc-tax.css?v=20261217c">
 
   <!-- Structured data (Schema.org) -->
   <script type="application/ld+json">
@@ -81,7 +81,7 @@
           "name": "Что считать доходом: продажи или выплаты маркетплейса?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Продажи: сколько заплатил покупатель после всех скидок, до удержаний площадки. Покупатель отдал 1 000 ₽, площадка удержала 450 ₽, на счёт пришло 550 ₽ — доход 1 000 ₽. На Ozon берите «Реализовано на сумму» минус возвраты, плюс выплаты партнёров и компенсации. На Wildberries — строку «Продажа». Прямого ответа налоговой о Скидке WB нет: если вы близко к 20 млн ₽, проверьте порог и по своей цене до этой скидки. «К перечислению» — не доход, это деньги уже после удержаний."
+            "text": "Продажи: сколько заплатил покупатель после всех скидок, до удержаний площадки. Покупатель отдал 1 000 ₽, площадка удержала 450 ₽, на счёт пришло 550 ₽ — доход 1 000 ₽. На Ozon берите «Реализовано на сумму» минус возвраты, плюс выплаты партнёров и компенсации. На Wildberries — строку «Продажа». Скидка WB там уже вычтена, прибавлять её не нужно. «К перечислению» — не доход, это деньги уже после удержаний."
           }
         },
         {
@@ -89,7 +89,7 @@
           "name": "Что выгоднее селлеру: УСН 6% или 15%?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Зависит от доли расходов, на которые есть документы. Для ИП без сотрудников и без НДС граница — около 64–65% оборота: выше неё дешевле 15%. С НДС 5% граница ближе к 60%. Удержания площадки складывайте с закупкой: без них доля расходов выглядит меньше, чем на самом деле."
+            "text": "Зависит от доли расходов, на которые есть документы. Для ИП без сотрудников и без НДС граница — около 64–65% оборота: выше неё выгоднее 15%. С НДС 5% граница ближе к 60%. Удержания площадки складывайте с закупкой: без них доля расходов выглядит меньше, чем на самом деле."
           }
         },
         {
@@ -198,7 +198,7 @@
           <a href="/calculator/nalogi/" aria-current="page">Налоги 2027</a>
         </nav>
         <p class="eyebrow">расчётус · калькулятор налогов 2027</p>
-        <h1 class="calc__title">Какой налоговый режим дешевле в&nbsp;2027&nbsp;году?<span class="tax-h1-sub">Калькулятор для продавцов Ozon и&nbsp;Wildberries — бесплатно, без регистрации</span></h1>
+        <h1 class="calc__title">Какой налоговый режим выгоднее в&nbsp;2027&nbsp;году?<span class="tax-h1-sub">Калькулятор для продавцов Ozon и&nbsp;Wildberries — бесплатно, без регистрации</span></h1>
       </section>
 
       <!-- ===================== FORM ===================== -->
@@ -215,28 +215,26 @@
               <label><input type="radio" name="period" value="year" checked> <span>За год</span></label>
               <label><input type="radio" name="period" value="month"> <span>За месяц</span></label>
             </div>
+            <div class="calc-mode tax-basis" role="radiogroup" aria-label="Какой оборот вы знаете">
+              <label><input type="radio" name="basis" value="buyer" checked> <span>Оборот после скидки площадки</span></label>
+              <label><input type="radio" name="basis" value="seller"> <span>По моей цене, до скидки</span></label>
+            </div>
           </div>
 
-          <div class="calc-mode tax-basis" role="radiogroup" aria-label="Какой оборот вы знаете">
-            <label><input type="radio" name="basis" value="buyer" checked> <span>Оборот после скидки площадки</span></label>
-            <label><input type="radio" name="basis" value="seller"> <span>По моей цене, до скидки</span></label>
-          </div>
-
-          <div class="tax-grid3 tax-grid3--first">
+          <div class="tax-grid3 tax-grid3--first tax-grid3--buyer" id="turnoverGrid">
             <div class="calc-field">
               <label class="calc-label" for="fTurnover" id="turnoverLabel"></label>
               <input class="calc-input" id="fTurnover" type="text" inputmode="numeric" autocomplete="off" data-money value="30 000 000">
             </div>
-            <div class="calc-field">
-              <label class="calc-label" for="fDiscount" id="discountLabel" data-tip="СПП на Wildberries, скидка Ozon. Если оборот введён по вашей цене, вычтем её из оборота и из удержаний: прибыль до налогов не изменится. Если по деньгам покупателей — проверим для WB порог НДС и по вашей цене">Средняя скидка площадки, %</label>
-              <input class="calc-input" id="fDiscount" type="text" inputmode="decimal" autocomplete="off" placeholder="не обязательно">
+            <div class="calc-field" id="discountField" hidden>
+              <label class="calc-label" for="fDiscount" id="discountLabel" data-tip="СПП на Wildberries, скидка Ozon. Вычтем её из оборота и из удержаний: прибыль до налогов не изменится">Средняя скидка площадки, %</label>
+              <input class="calc-input" id="fDiscount" type="text" inputmode="decimal" autocomplete="off" placeholder="например, 20">
             </div>
             <div class="calc-field">
               <label class="calc-label" for="fPrev" data-tip="Тоже деньги покупателей после скидок, за весь год и со всех площадок. От него зависит, платите ли вы НДС с 1 января. Пустое поле — такой же, как в 2027-м">Доход за 2026 год, ₽</label>
               <input class="calc-input" id="fPrev" type="text" inputmode="numeric" autocomplete="off" data-money placeholder="такой же">
             </div>
           </div>
-          <p class="calc-hint tax-hint">«К перечислению» из отчёта вводить нельзя: это деньги уже после удержаний.</p>
 
           <fieldset class="tax-set">
             <legend class="tax-set__title">Расходы, на которые есть документы</legend>
@@ -281,7 +279,7 @@
           </div>
 
           <fieldset class="tax-set tax-set--prev">
-            <legend class="tax-set__title">Что было в 2026 году <span>— при смене режима это меняет ответ</span></legend>
+            <legend class="tax-set__title">Что было в 2026 году</legend>
             <div class="tax-grid4">
               <div class="calc-field">
                 <label class="calc-label" for="fRegime">Режим</label>
@@ -328,13 +326,12 @@
 
         <section class="tax-chart" aria-label="График режимов по обороту">
           <div class="tax-chart__head">
-            <h2 class="calc-block__title">Подвигайте ползунки</h2>
+            <h2 class="calc-block__title">Налог за год при разном обороте</h2>
             <div class="calc-mode tax-unit2" role="radiogroup" aria-label="Что показывать на графике">
               <label><input type="radio" name="chartUnit" value="rub" checked> <span>в рублях</span></label>
               <label><input type="radio" name="chartUnit" value="pct"> <span>в % оборота</span></label>
             </div>
           </div>
-          <p class="tax-lead">Сколько платить за год при разном обороте. Жирная линия — самый дешёвый режим.</p>
           <p class="tax-now" id="taxNow"></p>
           <div class="tax-chart__plot" id="chartPlot"></div>
           <div class="tax-band" id="chartBand" aria-hidden="true"></div>
@@ -344,7 +341,7 @@
           </div>
           <p class="tax-band__legend" id="chartLegend"></p>
           <div class="tax-sliders">
-            <div class="tax-slider"><label for="sExp">Расходы с документами <small>все статьи пропорционально</small></label><output for="sExp" id="oExp"></output><input type="range" id="sExp" min="0" max="130" step="1"></div>
+            <div class="tax-slider"><label for="sExp">Расходы с документами</label><output for="sExp" id="oExp"></output><input type="range" id="sExp" min="0" max="130" step="1"></div>
             <div class="tax-slider"><label for="sVat">Из них с НДС 22%</label><output for="sVat" id="oVat"></output><input type="range" id="sVat" min="0" max="100" step="5"></div>
             <div class="tax-slider"><label for="sStaff">Сотрудники</label><output for="sStaff" id="oStaff"></output><input type="range" id="sStaff" min="0" max="10" step="1"></div>
             <div class="tax-slider"><label for="sPay">Фонд оплаты за год</label><output for="sPay" id="oPay"></output><input type="range" id="sPay" min="0" max="10000000" step="100000"></div>
@@ -358,11 +355,8 @@
         </section>
 
         <div class="calc-block">
-          <h2 class="calc-block__title">Все режимы, от дешёвого к дорогому</h2>
-          <p class="tax-lead" id="taxVatNote"></p>
+          <h2 class="calc-block__title">Все режимы, от выгодного к дорогому</h2>
           <div class="tax-list" id="taxList"></div>
-          <p class="tax-lead" id="taxResale"></p>
-          <div class="tax-wb" id="taxWb" hidden></div>
         </div>
 
         <div class="calc-offer">
@@ -390,13 +384,13 @@
           </details>
         </div>
 
-        <div class="calc-block">
+        <div class="calc-block" id="taxStepsBlock" hidden>
           <h2 class="calc-block__title">Что сделать и до какого числа</h2>
           <ol class="tax-steps" id="taxSteps"></ol>
         </div>
 
         <div class="calc-block">
-          <p class="tax-lead"><b>Это оценка.</b> Прежде чем подавать уведомление, проверьте итог с бухгалтером.</p>
+          <p class="tax-lead">Это оценка. Перед подачей уведомления проверьте итог с бухгалтером.</p>
           <details class="calc-faq tax-how">
             <summary>Как мы считали</summary>
             <ul class="tax-assume" id="taxAssume"></ul>
@@ -406,19 +400,6 @@
 
       <!-- ===================== SEO CONTENT ===================== -->
       <section class="calc-seo" aria-label="Справка">
-        <h2>Как выбрать налоговый режим для маркетплейса в 2027 году</h2>
-        <p><strong>Льготных ставок УСН для торговли больше нет.</strong> С 1 января 2027 года продавцу остаются
-          6% с доходов или 15% с доходов минус расходы, в каком бы регионе он ни был зарегистрирован.
-          С 20&nbsp;млн&nbsp;₽ дохода в год добавляется НДС: 5%, 7% или 22%.</p>
-        <p><strong>Налог считают с денег покупателя, а не с выплаты.</strong> Если площадка удерживает 45% цены,
-          «простые 6%» превращаются почти в 11% от полученных денег. Комиссия, логистика и реклама уменьшают налог
-          только на УСН 15%, АУСН 20% и ОСНО, поэтому маленькая ставка не всегда означает маленький платёж.</p>
-        <p><strong>Выбор зависит от четырёх цифр:</strong> оборота, доли расходов с документами, числа сотрудников
-          и доли закупки с НДС. При марже 9% до 20&nbsp;млн&nbsp;₽ обычно дешевле УСН 15%,
-          от 20 до 60&nbsp;млн&nbsp;₽ — АУСН 20%, а выше 60&nbsp;млн&nbsp;₽ стоит сравнить НДС 5% и 22%.
-          Прибыль одного товара с налогом посчитают калькуляторы
-          <a href="/calculator/">для Ozon</a> и <a href="/calculator/wb/">для Wildberries</a>.</p>
-
         <h2>Вопросы и ответы</h2>
         <details class="calc-faq">
           <summary>С какого дохода селлер на УСН платит НДС в 2027 году?</summary>
@@ -426,11 +407,11 @@
         </details>
         <details class="calc-faq">
           <summary>Что считать доходом: продажи или выплаты маркетплейса?</summary>
-          <p>Продажи: сколько заплатил покупатель после всех скидок, до удержаний площадки. Покупатель отдал 1 000 ₽, площадка удержала 450 ₽, на счёт пришло 550 ₽ — доход 1 000 ₽. На Ozon берите «Реализовано на сумму» минус возвраты, плюс выплаты партнёров и компенсации. На Wildberries — строку «Продажа». Прямого ответа налоговой о Скидке WB нет: если вы близко к 20 млн ₽, проверьте порог и по своей цене до этой скидки. «К перечислению» — не доход, это деньги уже после удержаний.</p>
+          <p>Продажи: сколько заплатил покупатель после всех скидок, до удержаний площадки. Покупатель отдал 1 000 ₽, площадка удержала 450 ₽, на счёт пришло 550 ₽ — доход 1 000 ₽. На Ozon берите «Реализовано на сумму» минус возвраты, плюс выплаты партнёров и компенсации. На Wildberries — строку «Продажа». Скидка WB там уже вычтена, прибавлять её не нужно. «К перечислению» — не доход, это деньги уже после удержаний.</p>
         </details>
         <details class="calc-faq">
           <summary>Что выгоднее селлеру: УСН 6% или 15%?</summary>
-          <p>Зависит от доли расходов, на которые есть документы. Для ИП без сотрудников и без НДС граница — около 64–65% оборота: выше неё дешевле 15%. С НДС 5% граница ближе к 60%. Удержания площадки складывайте с закупкой: без них доля расходов выглядит меньше, чем на самом деле.</p>
+          <p>Зависит от доли расходов, на которые есть документы. Для ИП без сотрудников и без НДС граница — около 64–65% оборота: выше неё выгоднее 15%. С НДС 5% граница ближе к 60%. Удержания площадки складывайте с закупкой: без них доля расходов выглядит меньше, чем на самом деле.</p>
         </details>
         <details class="calc-faq">
           <summary>Сохранится ли льготная ставка УСН в моём регионе?</summary>
@@ -520,8 +501,8 @@
     </div>
   </footer>
 
-  <script src="/assets/calc-tax-chart.js?v=20261217" defer></script>
-  <script src="/assets/calc-tax.js?v=20261217" defer></script>
+  <script src="/assets/calc-tax-chart.js?v=20261217c" defer></script>
+  <script src="/assets/calc-tax.js?v=20261217c" defer></script>
   <script src="/assets/track.js?v=20261216" defer></script>
   <script src="/assets/nav.js?v=2026120601" defer></script>
   <script src="/assets/promo.js?v=2026120601" defer></script>

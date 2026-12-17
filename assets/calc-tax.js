@@ -80,7 +80,7 @@
     });
   });
   var TIPS = {
-    buyer: 'Ваша цена 1 000 ₽, скидка площадки 200 ₽, покупатель заплатил 800 ₽ — вводите 800. На УСН 6% налог будет 48 ₽, а не 60. Ozon: «Реализовано на сумму» минус возвраты, плюс выплаты партнёров и компенсации. WB: строка «Продажа»',
+    buyer: 'Ваша цена 1 000 ₽, скидка площадки 200 ₽, покупатель заплатил 800 ₽ — вводите 800. На УСН 6% налог будет 48 ₽, а не 60. Ozon: «Реализовано на сумму» минус возвраты, плюс выплаты партнёров и компенсации. WB: строка «Продажа». «К перечислению» не подходит: это деньги уже после удержаний',
     seller: 'Продажи по вашей цене до СПП и скидки Ozon, за вычетом возвратов. Скидку укажите рядом: калькулятор сам посчитает, сколько заплатили покупатели',
     marketBuyer: 'Сколько площадка удержала на деле: комиссия уже за вычетом скидки, логистика, хранение, эквайринг. Без рекламы',
     marketSeller: 'Комиссия от вашей цены, до скидки, плюс логистика, хранение, эквайринг. Скидку калькулятор вычтет сам. Без рекламы'
@@ -91,7 +91,8 @@
     label.textContent = (seller ? 'Продажи по вашей цене, до СПП и скидок' : 'Заплатили покупатели, после СПП и скидок') + ', ₽ ' + (radio('period') === 'month' ? 'за месяц' : 'за год');
     label.setAttribute('data-tip', TIPS[seller ? 'seller' : 'buyer']);
     $('marketLabel').setAttribute('data-tip', TIPS[seller ? 'marketSeller' : 'marketBuyer']);
-    $('fDiscount').placeholder = seller ? 'например, 20' : 'не обязательно';
+    $('discountField').hidden = !seller;
+    $('turnoverGrid').classList.toggle('tax-grid3--buyer', !seller);
   }
   form.querySelectorAll('input[name="basis"]').forEach(function (r) { r.addEventListener('change', showLabels); });
   form.querySelectorAll('input[name="period"]').forEach(function (r) {
@@ -134,7 +135,7 @@
     var staff = num($('fStaff')) || 0;
     var p = {
       entity: radio('entity'), period: radio('period'), expense_unit: radio('unit'),
-      turnover: num($('fTurnover')), turnover_basis: radio('basis'), platform_discount_pct: num($('fDiscount')),
+      turnover: num($('fTurnover')), turnover_basis: radio('basis'), platform_discount_pct: radio('basis') === 'seller' ? num($('fDiscount')) : null,
       income_2026: num($('fPrev')),
       employees: staff, payroll: staff > 0 ? num($('fPayroll')) || 0 : 0,
       vat_share_pct: num($('fVatShare')) || 0,
@@ -188,7 +189,7 @@
           }
           if (who !== 'page') {
             var best = b.data.regimes[0];
-            $('taxSay').textContent = nb('Оборот ' + short(b.data.inputs.turnover) + ': дешевле всего ' + best.title + ', ' + rub(best.total) + '.');
+            $('taxSay').textContent = nb('Оборот ' + short(b.data.inputs.turnover) + ': выгоднее всего ' + best.title + ', ' + rub(best.total) + '.');
           }
           return;
         }
@@ -344,12 +345,12 @@
     var best = open[0], worst = open[open.length - 1];
     var warn = d.inputs.profit <= 0
       ? 'Расходы не меньше оборота: прибыли нет, а платить всё равно придётся.'
-      : (best.more_than_profit ? 'Даже на самом дешёвом режиме платёж больше прибыли: магазин уйдёт в минус.' : '');
+      : (best.more_than_profit ? 'Даже на самом выгодном режиме платёж больше прибыли: магазин уйдёт в минус.' : '');
     $('taxBest').innerHTML =
-      '<p class="tax-best__cap">Дешевле всего в ' + esc(d.year) + ' году при обороте ' + esc(short(d.inputs.turnover)) + '</p>' +
+      '<p class="tax-best__cap">Выгоднее всего в ' + esc(d.year) + ' году при обороте ' + esc(short(d.inputs.turnover)) + '</p>' +
       '<p class="tax-best__title">' + esc(best.title) + '</p>' +
       '<p class="tax-best__sum">' + esc(rub(best.total)) + '</p>' +
-      '<p class="tax-best__why">' + esc(d.best_why + (best.minimum_tax ? ' Сработал минимальный налог: его платят с оборота, даже если прибыль маленькая.' : '')) + '</p>' +
+      '<p class="tax-best__why">' + esc(d.best_why) + '</p>' +
       (warn ? '<p class="tax-best__why neg">' + esc(warn) + '</p>' : '') +
       '<dl class="tax-best__facts">' +
       fact('От оборота', pct(best.pct_of_turnover)) +
@@ -372,7 +373,7 @@
       return '<div class="tax-row tax-row--off"><span class="tax-row__name">' + esc(r.title) + '</span><span class="tax-row__why">' + esc(r.reason) + '</span></div>';
     }
     var p = r.parts;
-    var tags = (i === 0 ? tag('дешевле всего', 'tax-tag--best') : '') + (r.minimum_tax ? tag('минимальный налог') : '') +
+    var tags = (i === 0 ? tag('выгоднее всего', 'tax-tag--best') : '') + (r.minimum_tax ? tag('минимальный налог') : '') +
       (r.more_than_profit ? tag('больше прибыли', 'tax-tag--bad') : '');
     var taxName = r.id === 'osno' ? (isIp ? 'НДФЛ' : 'Налог на прибыль') : (r.id.indexOf('ausn') === 0 ? 'Налог АУСН' : 'Налог УСН');
     var parts = !p ? '' : (p.vat || /НДС|ОСНО/.test(r.title) ? fact('НДС', rub(p.vat)) : '') + fact(taxName, rub(p.tax)) +
@@ -409,29 +410,24 @@
     var sw = docs.switches[0];
     var border = d.sensitivity.vat_share_border_pct;
     $('taxDocsLead').textContent = nb((sw
-      ? 'Сейчас дешевле ' + best.title + '. Если документы есть меньше чем на ' + sw.below_pct + '% ваших расходов, дешевле станет ' + sw.title + '.'
-      : best.title + ': дешевле всего даже тогда, когда документов вдвое меньше.') +
+      ? 'Сейчас выгоднее ' + best.title + '. Если документы есть меньше чем на ' + sw.below_pct + '% ваших расходов, выгоднее станет ' + sw.title + '.'
+      : best.title + ': выгоднее всего даже тогда, когда документов вдвое меньше.') +
       (border ? ' НДС 22% на УСН выгоднее пониженной ставки, если с НДС куплено не меньше ' + border + '% расходов.' : ''));
-    $('taxDocs').innerHTML = '<div class="calc-models__wrap"><table><thead><tr><th>Расходов с документами</th><th>Дешевле всего</th><th>Платёж</th><th class="tax-cur">На ' + esc(best.title) + '</th></tr></thead><tbody>' +
+    $('taxDocs').innerHTML = '<div class="calc-models__wrap"><table><thead><tr><th>Расходов с документами</th><th>Выгоднее всего</th><th>Платёж</th><th class="tax-cur">На ' + esc(best.title) + '</th></tr></thead><tbody>' +
       docs.rows.map(function (r) {
         return '<tr class="' + (r.documented_pct === 100 ? 'cur' : '') + '"><td>' + (r.documented_pct === 100 ? 'Все' : r.documented_pct + '%') + '</td><td>' + esc(r.best.title) +
           '</td><td>' + esc(short(r.best.total)) + '</td><td class="tax-cur">' + (r.current_total == null ? '—' : esc(short(r.current_total))) + '</td></tr>';
       }).join('') + '</tbody></table></div>';
   }
 
-  function renderWb(w) {
-    $('taxWb').hidden = !w;
-    if (!w) return;
-    $('taxWb').innerHTML = '<h3>Продаёте на Wildberries? Проверьте порог и по своей цене</h3><p>Прямого ответа налоговой о Скидке WB нет. Если считать доход по вашей цене до этой скидки, за 2026 год выйдет <b>' +
-      esc(short(w.income_2026)) + '</b>, за 2027-й — <b>' + esc(short(w.income_2027)) + '</b>. ' + esc(w.text) + '</p>';
-  }
-
   var MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
   function renderSteps(steps) {
-    $('taxSteps').innerHTML = steps.map(function (s) {
+    var mine = steps.filter(function (s) { return s.for_best; });
+    $('taxStepsBlock').hidden = !mine.length;
+    $('taxSteps').innerHTML = mine.map(function (s) {
       var m = s.date && s.date.split('-');
       var when = m ? 'До ' + Number(m[2]) + ' ' + MONTHS[Number(m[1]) - 1] + ' ' + m[0] : s.when;
-      return '<li><span class="tax-steps__when">' + esc(when) + '</span><div><b>' + esc(s.title) + '</b>' + (s.for_best ? tag('ваш случай', 'tax-tag--best') : '') +
+      return '<li><span class="tax-steps__when">' + esc(when) + '</span><div><b>' + esc(s.title) + '</b>' +
         '<p>' + esc(s.text) + '</p></div></li>';
     }).join('');
   }
@@ -455,9 +451,6 @@
     chart.set(d.chart, d.inputs.turnover);
     chart.move(d.inputs.turnover, best.total);
     showSliders();
-    $('taxVatNote').textContent = nb(d.vat_note);
-    $('taxResale').innerHTML = d.not_for_resale.map(function (r) { return '<b>' + esc(r.title) + '.</b> ' + esc(r.reason); }).join(' ');
-    renderWb(d.wb_cautious);
     renderWas(d);
     renderDocs(d, best);
     renderSteps(d.steps);

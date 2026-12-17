@@ -206,7 +206,7 @@
         item.appendChild(document.createTextNode(nb(range + ' — ' + stateAt(r, data.x.indexOf(b.to)).title)));
         legend.appendChild(item);
       });
-      if (legend.firstChild) legend.insertBefore(html('span', 'tax-band__cap', 'Дешевле всего:'), legend.firstChild);
+      if (legend.firstChild) legend.insertBefore(html('span', 'tax-band__cap', 'Выгоднее всего:'), legend.firstChild);
       /* The thumb's centre runs over the axis: its travel is shorter than the input by one thumb. */
       var thumb = 24;
       axis.style.marginLeft = (geo.x(data.step) - thumb / 2) + 'px';
@@ -237,7 +237,7 @@
       measure();
       plot.textContent = '';
       var svg = el('svg', { width: geo.w, height: geo.h, viewBox: '0 0 ' + geo.w + ' ' + geo.h, role: 'img' }, plot);
-      svg.setAttribute('aria-label', 'Сколько платить на каждом налоговом режиме при обороте до ' + mln(data.max) + '. Отрезки с самым дешёвым режимом перечислены под графиком, суммы — в таблице ниже.');
+      svg.setAttribute('aria-label', 'Сколько платить на каждом налоговом режиме при обороте до ' + mln(data.max) + '. Отрезки с самым выгодным режимом перечислены под графиком, суммы — в таблице ниже.');
       drawFrame(svg);
       drawLines(svg);
       drawNames(svg);

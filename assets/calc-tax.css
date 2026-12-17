@@ -7,7 +7,6 @@
 .tax-switches .calc-mode { margin: 0 0 4px; }
 .tax-set { position: relative; min-width: 0; margin: 22px 0 0; padding: 18px 0 0; border: 0; border-top: 1px solid var(--hair); }
 .tax-set__title { float: left; width: 100%; margin-bottom: 20px; font-size: 14px; font-weight: 700; color: var(--tx); }
-.tax-set__title span { font-weight: 400; color: var(--mut); }
 .tax-set .tax-grid4 { clear: both; }
 .calc-mode.tax-unit { position: absolute; right: 0; top: 10px; margin: 0; padding: 3px; }
 .tax-unit span { min-height: 30px; padding: 0 11px; font-size: 12.5px; }
@@ -19,9 +18,9 @@
 .tax-sum b.neg { color: var(--neg); }
 
 /* ---- Form: turnover ---- */
-.calc-mode.tax-basis { margin: 12px 0 0; }
 .tax-grid3.tax-grid3--first { grid-template-columns: 1.5fr 1fr 1fr; margin-top: 14px; }
-.tax-hint { margin-top: 7px; }
+.tax-grid3.tax-grid3--first.tax-grid3--buyer { grid-template-columns: 1fr 1fr; }
+.tax-grid3 .calc-field[hidden] { display: none; }
 #taxForm .calc-label[data-tip]::after { max-width: 290px; }
 
 /* ---- Chart (colours by regime, checked for colour blindness on both surfaces) ---- */
@@ -75,7 +74,6 @@
 .tax-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 30px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--hair); }
 .tax-slider { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 12px; }
 .tax-slider label { font-size: 13px; font-weight: 600; color: var(--tx); }
-.tax-slider label small { display: block; font-size: 11.5px; font-weight: 400; color: var(--mut); }
 .tax-slider output { font-size: 14px; font-weight: 700; white-space: nowrap; }
 .tax-slider--axis { display: block; }
 .tax-slider__cap { display: flex; justify-content: space-between; gap: 12px; padding: 0 12px; font-size: 13px; font-weight: 600; }
@@ -149,11 +147,6 @@
 /* ---- Was / documents / steps ---- */
 .tax-docs-body { padding: 0 14px 14px; }
 .tax-docs-body .tax-lead { padding: 0; margin: 0; }
-.tax-wb { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: color-mix(in srgb, var(--wb) 9%, transparent); border: 1px solid color-mix(in srgb, var(--wb) 35%, transparent); }
-.tax-wb[hidden] { display: none; }
-.tax-wb h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
-.tax-wb p { font-size: 13.5px; line-height: 1.5; color: var(--tx2); max-width: 76ch; }
-.tax-wb b { color: var(--tx); }
 .calc-targets.tax-was { grid-template-columns: repeat(3, 1fr); }
 .calc-models td.tax-cur { color: var(--tx2); }
 .tax-steps { list-style: none; margin: 0; padding: 0; }
@@ -169,7 +162,7 @@
 
 @media (max-width: 760px) {
   .tax-grid4, .tax-grid3, .tax-grid3.tax-grid3--first { grid-template-columns: 1fr 1fr; }
-  .tax-grid3--first .calc-field:first-child { grid-column: 1 / -1; }
+  .tax-grid3--first .calc-field:first-child, .tax-grid3--buyer .calc-field { grid-column: 1 / -1; }
   .tax-grid3--first .calc-field:nth-child(3) .calc-label[data-tip]::after { left: auto; right: 0; }
   .tax-grid3--first .calc-field:nth-child(2) .calc-label[data-tip]::after { left: 0; right: auto; }
   .tax-sliders { grid-template-columns: 1fr; }
