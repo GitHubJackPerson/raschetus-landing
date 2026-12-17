@@ -65,6 +65,14 @@
   function eachExp(fn) { Object.keys(EXP).forEach(function (k) { fn(EXP[k], k); }); }
   /* One filled article is enough: the total is then their sum and is not typed by hand. */
   function byArticles() { return Object.keys(EXP).some(function (k) { return EXP[k].value.trim() !== ''; }); }
+  /* The sum typed in one field outlives the articles: they only cover it. */
+  var oneSum = num($('fExp'));
+  $('fExp').addEventListener('input', function () { oneSum = num($('fExp')); });
+  /* The discount lowers only the platform's deductions, so one sum for all expenses gives a wrong tax. */
+  function needArticles() {
+    return radio('basis') === 'seller' && Object.keys(EXP).some(function (k) { return num(EXP[k]) === null; });
+  }
+  var NEED_ARTICLES = 'Для расчёта по вашей цене до скидки заполните все четыре статьи расходов. Если какой-то нет, поставьте 0.';
   /* Documented expenses in rubles of the typed period, salaries aside. */
   function typedExpenses() {
     if (!byArticles()) return num($('fExp')) || 0;
@@ -114,6 +122,7 @@
       var fields = [$('fTurnover'), $('fExp')];
       if (radio('unit') === 'rub') eachExp(function (el) { fields.push(el); });
       fields.forEach(function (el) { var v = num(el); if (v !== null) setMoney(el, v * k); });
+      if (oneSum !== null) oneSum *= k;
       showLabels();
     });
   });
@@ -123,6 +132,7 @@
   });
 
   $('expOne').addEventListener('click', function () {
+    if (oneSum === null) oneSum = typedExpenses();
     eachExp(function (el) { el.value = ''; });
     onEdit();
     $('fExp').focus();
@@ -130,7 +140,9 @@
 
   function syncFields() {
     var articles = byArticles();
+    if (!articles && $('fExp').readOnly) { if (oneSum === null) $('fExp').value = ''; else setMoney($('fExp'), oneSum); }
     $('fExp').readOnly = articles;
+    $('expOne').textContent = 'Сложено из статей. Ввести одной суммой' + (oneSum === null ? '' : ': ' + rub(oneSum));
     $('expOne').hidden = !articles;
     $('expHint').hidden = articles;
     if (articles) setMoney($('fExp'), typedExpenses());
@@ -147,7 +159,7 @@
     var cut = radio('basis') === 'seller' ? year * (num($('fDiscount')) || 0) / 100 : 0;
     $('expSum').innerHTML = year > 0
       ? (cut ? 'Покупатели заплатят <b>' + esc(short(year - cut)) + '</b>. ' : 'Расходы' + (staff > 0 ? ' с зарплатой' : '') + ' — <b>' + esc(pct(expenses / year * 100)) + '</b> оборота. ') +
-        'До налогов остаётся <b class="' + (left < 0 ? 'neg' : '') + '">' + esc(short(left)) + '</b>' + (months > 1 ? ' за год' : '') + '.'
+        (needArticles() ? '' : 'До налогов остаётся <b class="' + (left < 0 ? 'neg' : '') + '">' + esc(short(left)) + '</b>' + (months > 1 ? ' за год' : '') + '.')
       : '';
   }
 
@@ -199,12 +211,8 @@
     errBox.hidden = true;
     var p = payload();
     if (!p.turnover) { if (who === 'button') showError('Укажите оборот: сколько заплатили покупатели.'); return; }
-    /* The discount lowers only the platform's deductions, so one sum for all expenses gives a wrong tax. */
-    if (p.turnover_basis === 'seller' && num($('fMarket')) === null) {
-      if (who === 'button') {
-        $('taxMore').open = true;
-        showError('Для расчёта по вашей цене до скидки заполните расходы по статьям, хотя бы удержания площадок.');
-      }
+    if (needArticles()) {
+      if (who === 'button') { $('taxMore').open = true; showError(NEED_ARTICLES); }
       return;
     }
     if (who === 'button' && num($('fExp')) === null) { showError('Укажите расходы по документам. Если документов нет, поставьте 0.'); return; }
@@ -255,9 +263,11 @@
   function changed() {
     syncFields();
     showSliders();
-    if (!result.hidden) setNotice('Цифры изменились. Нажмите «Сравнить режимы», чтобы обновить расчёт.', true);
+    var stop = needArticles();
+    if (stop && state.request) state.request.abort();
+    if (!result.hidden) setNotice(stop ? NEED_ARTICLES : 'Цифры изменились. Нажмите «Сравнить режимы», чтобы обновить расчёт.', true);
   }
-  function onEdit() { state.edits++; mix = null; changed(); }
+  function onEdit() { state.edits++; mix = null; errBox.hidden = true; changed(); }
   form.addEventListener('submit', function (e) { e.preventDefault(); submit('button'); });
   form.addEventListener('input', onEdit);
   form.addEventListener('change', onEdit);
@@ -279,6 +289,7 @@
   function expensePct() { var t = num($('fTurnover')); return t ? typedExpenses() / t * 100 : 0; }
   /* The form is the source of truth: sliders only show it. A value above the slider's end stays in the form. */
   function showSliders() {
+    $('sTurnover').disabled = $('sExp').disabled = needArticles();
     var buyers = yearly() * state.turnoverRate;
     setSlider('sTurnover', buyers, 'oTurnover', short(buyers));
     setSlider('sExp', expensePct(), 'oExp', short(expensePct() / 100 * yearly()) + ', ' + pct(expensePct()) + ' оборота');
@@ -293,7 +304,7 @@
   }
   function writeExpenses() {
     var t = num($('fTurnover')) || 0;
-    if (!byArticles()) { setMoney($('fExp'), mix.level * t); return; }
+    if (!byArticles()) { oneSum = mix.level * t; setMoney($('fExp'), oneSum); return; }
     eachExp(function (el, k) {
       var part = mix.level * mix.split[k];
       if (radio('unit') === 'pct') el.value = fmtDec.format(part * 100).replace(SPACES, ''); else setMoney(el, part * t);
@@ -322,6 +333,7 @@
   Object.keys(MOVES).forEach(function (id) {
     var el = $(id);
     el.addEventListener('input', function () {
+      if (needArticles()) return;
       if (!moved) { moved = true; goal('calc_tax_slider'); }
       if (!mix) keepMix();
       MOVES[id](Number(el.value));
