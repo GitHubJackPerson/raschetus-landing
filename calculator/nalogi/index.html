@@ -81,7 +81,7 @@
           "name": "Что считать доходом: продажи или выплаты маркетплейса?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Продажи: сколько заплатил покупатель, до удержаний площадки. Покупатель отдал 1 000 ₽, площадка удержала 450 ₽, на счёт пришло 550 ₽ — доход 1 000 ₽. Возвраты доход уменьшают. Комиссия, логистика и реклама — это расходы, и снижают налог они только там, где его берут с разницы."
+            "text": "Продажи: сколько заплатил покупатель после всех скидок, до удержаний площадки. Покупатель отдал 1 000 ₽, площадка удержала 450 ₽, на счёт пришло 550 ₽ — доход 1 000 ₽. На Ozon берите «Реализовано на сумму» минус возвраты, плюс выплаты партнёров и компенсации. На Wildberries — строку «Продажа». Прямого ответа налоговой о Скидке WB нет: если вы близко к 20 млн ₽, проверьте порог и по своей цене до этой скидки. «К перечислению» — не доход, это деньги уже после удержаний."
           }
         },
         {
@@ -217,16 +217,26 @@
             </div>
           </div>
 
-          <div class="calc-row">
+          <div class="calc-mode tax-basis" role="radiogroup" aria-label="Какой оборот вы знаете">
+            <label><input type="radio" name="basis" value="buyer" checked> <span>Оборот после скидки площадки</span></label>
+            <label><input type="radio" name="basis" value="seller"> <span>По моей цене, до скидки</span></label>
+          </div>
+
+          <div class="tax-grid3 tax-grid3--first">
             <div class="calc-field">
-              <label class="calc-label" for="fTurnover" data-tip="Сколько заплатят покупатели в 2027 году на всех площадках: после скидок и возвратов, до удержаний Ozon и WB. Не выплата на счёт">Оборот в 2027 году, ₽ <span id="turnoverPeriod">за год</span></label>
+              <label class="calc-label" for="fTurnover" id="turnoverLabel"></label>
               <input class="calc-input" id="fTurnover" type="text" inputmode="numeric" autocomplete="off" data-money value="30 000 000">
             </div>
             <div class="calc-field">
-              <label class="calc-label" for="fPrev" data-tip="Тоже по деньгам покупателей, за весь год и со всех площадок. От него зависит, платите ли вы НДС с 1 января. Пустое поле — такой же, как в 2027-м">Доход за 2026 год, ₽</label>
+              <label class="calc-label" for="fDiscount" id="discountLabel" data-tip="СПП на Wildberries, скидка Ozon. Если оборот введён по вашей цене, вычтем её из оборота и из удержаний: прибыль до налогов не изменится. Если по деньгам покупателей — проверим для WB порог НДС и по вашей цене">Средняя скидка площадки, %</label>
+              <input class="calc-input" id="fDiscount" type="text" inputmode="decimal" autocomplete="off" placeholder="не обязательно">
+            </div>
+            <div class="calc-field">
+              <label class="calc-label" for="fPrev" data-tip="Тоже деньги покупателей после скидок, за весь год и со всех площадок. От него зависит, платите ли вы НДС с 1 января. Пустое поле — такой же, как в 2027-м">Доход за 2026 год, ₽</label>
               <input class="calc-input" id="fPrev" type="text" inputmode="numeric" autocomplete="off" data-money placeholder="такой же">
             </div>
           </div>
+          <p class="calc-hint tax-hint">«К перечислению» из отчёта вводить нельзя: это деньги уже после удержаний.</p>
 
           <fieldset class="tax-set">
             <legend class="tax-set__title">Расходы, на которые есть документы</legend>
@@ -240,7 +250,7 @@
                 <input class="calc-input" id="fGoods" type="text" inputmode="decimal" autocomplete="off" value="40">
               </div>
               <div class="calc-field">
-                <label class="calc-label" for="fMarket" data-tip="Комиссия, логистика, хранение, эквайринг — всё, что площадка забирает до выплаты, кроме рекламы">Удержания площадок</label>
+                <label class="calc-label" for="fMarket" id="marketLabel">Удержания площадок</label>
                 <input class="calc-input" id="fMarket" type="text" inputmode="decimal" autocomplete="off" value="38">
               </div>
               <div class="calc-field">
@@ -316,11 +326,43 @@
 
         <div class="tax-best" id="taxBest"></div>
 
+        <section class="tax-chart" aria-label="График режимов по обороту">
+          <div class="tax-chart__head">
+            <h2 class="calc-block__title">Подвигайте ползунки</h2>
+            <div class="calc-mode tax-unit2" role="radiogroup" aria-label="Что показывать на графике">
+              <label><input type="radio" name="chartUnit" value="rub" checked> <span>в рублях</span></label>
+              <label><input type="radio" name="chartUnit" value="pct"> <span>в % оборота</span></label>
+            </div>
+          </div>
+          <p class="tax-lead">Сколько платить за год при разном обороте. Жирная линия — самый дешёвый режим.</p>
+          <p class="tax-now" id="taxNow"></p>
+          <div class="tax-chart__plot" id="chartPlot"></div>
+          <div class="tax-band" id="chartBand" aria-hidden="true"></div>
+          <div class="tax-slider tax-slider--axis" id="axisSlider">
+            <input type="range" id="sTurnover" aria-label="Оборот за год">
+            <div class="tax-slider__cap"><span>Оборот за год</span><output for="sTurnover" id="oTurnover"></output></div>
+          </div>
+          <p class="tax-band__legend" id="chartLegend"></p>
+          <div class="tax-sliders">
+            <div class="tax-slider"><label for="sExp">Расходы с документами <small>все статьи пропорционально</small></label><output for="sExp" id="oExp"></output><input type="range" id="sExp" min="0" max="130" step="1"></div>
+            <div class="tax-slider"><label for="sVat">Из них с НДС 22%</label><output for="sVat" id="oVat"></output><input type="range" id="sVat" min="0" max="100" step="5"></div>
+            <div class="tax-slider"><label for="sStaff">Сотрудники</label><output for="sStaff" id="oStaff"></output><input type="range" id="sStaff" min="0" max="10" step="1"></div>
+            <div class="tax-slider"><label for="sPay">Фонд оплаты за год</label><output for="sPay" id="oPay"></output><input type="range" id="sPay" min="0" max="10000000" step="100000"></div>
+            <div class="tax-slider"><label for="sStock">Оплаченный остаток товара</label><output for="sStock" id="oStock"></output><input type="range" id="sStock" min="0" max="20000000" step="250000"><button type="button" class="tax-slider__need" id="needRegime">Сначала выберите режим 2026 года</button></div>
+          </div>
+          <details class="calc-faq tax-how">
+            <summary>Те же суммы таблицей</summary>
+            <div class="calc-models tax-table" id="chartTable"></div>
+          </details>
+          <p class="tax-sr" id="taxSay" role="status"></p>
+        </section>
+
         <div class="calc-block">
           <h2 class="calc-block__title">Все режимы, от дешёвого к дорогому</h2>
           <p class="tax-lead" id="taxVatNote"></p>
           <div class="tax-list" id="taxList"></div>
           <p class="tax-lead" id="taxResale"></p>
+          <div class="tax-wb" id="taxWb" hidden></div>
         </div>
 
         <div class="calc-offer">
@@ -339,15 +381,13 @@
         </div>
 
         <div class="calc-block" id="taxDocsBlock" hidden>
-          <h2 class="calc-block__title">Если документов меньше</h2>
-          <p class="tax-lead" id="taxDocsLead"></p>
-          <div class="calc-models tax-docs" id="taxDocs"></div>
-        </div>
-
-        <div class="calc-block">
-          <h2 class="calc-block__title">Что меняют 20 и 60 млн&nbsp;₽ оборота</h2>
-          <p class="tax-lead" id="taxLimitsLead"></p>
-          <div class="tax-limits" id="taxLimits"></div>
+          <details class="calc-faq">
+            <summary>Что будет, если документов меньше</summary>
+            <div class="tax-docs-body">
+              <p class="tax-lead" id="taxDocsLead"></p>
+              <div class="calc-models tax-docs" id="taxDocs"></div>
+            </div>
+          </details>
         </div>
 
         <div class="calc-block">
@@ -386,7 +426,7 @@
         </details>
         <details class="calc-faq">
           <summary>Что считать доходом: продажи или выплаты маркетплейса?</summary>
-          <p>Продажи: сколько заплатил покупатель, до удержаний площадки. Покупатель отдал 1 000 ₽, площадка удержала 450 ₽, на счёт пришло 550 ₽ — доход 1 000 ₽. Возвраты доход уменьшают. Комиссия, логистика и реклама — это расходы, и снижают налог они только там, где его берут с разницы.</p>
+          <p>Продажи: сколько заплатил покупатель после всех скидок, до удержаний площадки. Покупатель отдал 1 000 ₽, площадка удержала 450 ₽, на счёт пришло 550 ₽ — доход 1 000 ₽. На Ozon берите «Реализовано на сумму» минус возвраты, плюс выплаты партнёров и компенсации. На Wildberries — строку «Продажа». Прямого ответа налоговой о Скидке WB нет: если вы близко к 20 млн ₽, проверьте порог и по своей цене до этой скидки. «К перечислению» — не доход, это деньги уже после удержаний.</p>
         </details>
         <details class="calc-faq">
           <summary>Что выгоднее селлеру: УСН 6% или 15%?</summary>
@@ -480,6 +520,7 @@
     </div>
   </footer>
 
+  <script src="/assets/calc-tax-chart.js?v=20261217" defer></script>
   <script src="/assets/calc-tax.js?v=20261217" defer></script>
   <script src="/assets/track.js?v=20261216" defer></script>
   <script src="/assets/nav.js?v=2026120601" defer></script>
