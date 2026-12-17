@@ -199,6 +199,14 @@
     errBox.hidden = true;
     var p = payload();
     if (!p.turnover) { if (who === 'button') showError('Укажите оборот: сколько заплатили покупатели.'); return; }
+    /* The discount lowers only the platform's deductions, so one sum for all expenses gives a wrong tax. */
+    if (p.turnover_basis === 'seller' && num($('fMarket')) === null) {
+      if (who === 'button') {
+        $('taxMore').open = true;
+        showError('Для расчёта по вашей цене до скидки заполните расходы по статьям, хотя бы удержания площадок.');
+      }
+      return;
+    }
     if (who === 'button' && num($('fExp')) === null) { showError('Укажите расходы по документам. Если документов нет, поставьте 0.'); return; }
     if (who === 'slider' && state.data) p.chart_max = state.data.chart.max;
     if (state.request) state.request.abort();
