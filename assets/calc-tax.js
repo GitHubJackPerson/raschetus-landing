@@ -455,7 +455,6 @@
     renderWas(d);
     renderDocs(d, best);
     renderSteps(d.steps);
-    $('taxAssume').innerHTML = d.assumptions.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('');
   }
 
   /* A reload may keep typed values: without this the labels and the example note would lie. */
