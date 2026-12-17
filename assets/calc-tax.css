@@ -182,3 +182,5 @@
   .calc-models.tax-docs table { min-width: 0; }
   .calc-models.tax-docs td { white-space: normal; }
 }
+
+.tax-was .calc-target__cap { font-size: 13px; letter-spacing: 0; text-transform: none; }
