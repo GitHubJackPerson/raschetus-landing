@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор налогов селлера 2027: УСН, АУСН, НДС, ОСНО</title>
+  <meta name="description" content="Сравните налоговые режимы 2027 года для продавца Ozon и Wildberries: УСН 6% и 15% с НДС, АУСН 8% и 20%, ОСНО. Сколько платить, сколько останется и до какого числа подать уведомление.">
+  <meta name="theme-color" content="#0e1110">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="keywords" content="калькулятор налогов селлера, налоги маркетплейс 2027, УСН 6 или 15, АУСН для маркетплейсов, НДС на УСН 2027, калькулятор УСН НДС 5%, налоговый режим для Ozon и Wildberries">
+  <meta name="author" content="Расчётус">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/badge.svg">
+  <link rel="canonical" href="https://raschetus.ru/calculator/nalogi/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Расчётус">
+  <meta property="og:title" content="Калькулятор налогов селлера 2027: УСН, АУСН, НДС, ОСНО">
+  <meta property="og:description" content="Какой налоговый режим выгоднее для вашего магазина в 2027 году: все варианты с НДС и взносами, граница по документам и сроки.">
+  <meta property="og:url" content="https://raschetus.ru/calculator/nalogi/">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="https://raschetus.ru/assets/img/og/calculator-nalogi.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raschetus.ru/assets/img/og/calculator-nalogi.png">
+  <meta name="twitter:title" content="Калькулятор налоговых режимов 2027 для селлеров — Расчётус">
+  <meta name="twitter:description" content="УСН, АУСН и ОСНО на ваших цифрах, с НДС и взносами. Бесплатно, без регистрации.">
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('rsh-theme') || 'dark';
+        if (t === 'light') document.documentElement.classList.add('light');
+        if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('anim');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preload" href="/assets/fonts/geist-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/styles.css?v=2026120601">
+  <link rel="stylesheet" href="/assets/calc.css?v=20261216">
+  <link rel="stylesheet" href="/assets/calc-tax.css?v=20261217f">
+
+  <!-- Structured data (Schema.org) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Калькулятор налоговых режимов 2027 года для продавцов на маркетплейсах",
+      "url": "https://raschetus.ru/calculator/nalogi/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ru-RU",
+      "isPartOf": {
+        "@id": "https://raschetus.ru/#website"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "RUB"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "С какого дохода селлер на УСН платит НДС в 2027 году?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "С 20 млн ₽ в год. Порог 15 млн ₽ был в прошлогоднем законе, летом 2026 года его отменили. Если доход за 2026 год больше 20 млн ₽, НДС платится с 1 января 2027 года, даже если оборот в 2027-м станет меньше. Если порог пройден среди года — с 1-го числа следующего месяца."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что считать доходом: продажи или выплаты маркетплейса?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Продажи: сколько заплатил покупатель после всех скидок, до удержаний площадки. Покупатель отдал 1 000 ₽, площадка удержала 450 ₽, на счёт пришло 550 ₽ — доход 1 000 ₽. На Ozon берите «Реализовано на сумму» минус возвраты, плюс выплаты партнёров и компенсации. На Wildberries — строку «Продажа». Скидка WB там уже вычтена, прибавлять её не нужно. «К перечислению» — не доход, это деньги уже после удержаний."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что выгоднее селлеру: УСН 6% или 15%?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Зависит от доли расходов, на которые есть документы. Для ИП без сотрудников и без НДС граница — около 64–65% оборота: выше неё выгоднее 15%. С НДС 5% граница ближе к 60%. Удержания площадки складывайте с закупкой: без них доля расходов выглядит меньше, чем на самом деле."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сохранится ли льготная ставка УСН в моём регионе?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Для торговли — нет. С 1 января 2027 года пониженные ставки остались только у видов деятельности из закрытого списка в Налоговом кодексе, и торговли в нём нет. Региональный закон это не меняет. Льготу могут сохранить производители, чей код есть в списке и чей регион ввёл для него ставку."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли продавать на маркетплейсах на АУСН?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, если товар ваш и вы не посредник. Доход — до 60 млн ₽ в год, сотрудников — не больше пяти, все счета — в банках из списка ФНС, зарплата безналичная, регион участвует в эксперименте. НДС с продаж и взносов ИП за себя нет. Эксперимент идёт до 31 декабря 2027 года, закона о продлении пока нет."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "До какого числа сменить режим на 2027 год?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Сменить 6% на 15% или обратно можно раз в год, с 1 января. Уведомление подают до 30 декабря предыдущего года. С УСН на АУСН переходят с 1-го числа любого месяца, с ОСНО — только с 1 января. На УСН с другого режима тоже переходят с 1 января, для 2027 года срок уведомления — 11 января."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Станет ли расходом товар, который я оплатил в 2026 году?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Если вы были на УСН 6% и переходите на 15%, товар, оплаченный до конца 2026 года, в расходы не попадёт. На АУСН — тоже. Если вы и были на 15%, он станет расходом, когда вы его продадите. Поэтому при большом остатке первый год на новом режиме выходит дороже следующих: укажите остаток в калькуляторе, под кнопкой «Уточнить»."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=112116470', 'ym');
+
+    ym(112116470, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/112116470" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="day-strip">
+    <div class="day-strip__inner">
+      <a href="/" class="logo" aria-label="Расчётус — на главную">
+        <img class="logo__badge" src="/assets/img/badge.svg" alt="" width="32" height="32">
+        <svg class="logo__word" viewBox="97.46 81.55 401.96 91.46" role="img" aria-label="расчётус">
+          <g fill="currentColor">
+            <path d="M97.46,111.12h13.01l.27,7.19c2.64-5.37,7.73-8.28,14.38-8.28,13.65,0,20.66,11.01,20.66,25.21s-7.01,25.21-20.66,25.21c-6.28,0-11.19-2.82-14.01-8.01v20.57h-13.65v-61.88ZM120.94,150.07c7.37,0,10.74-6.83,10.74-14.83s-3.55-14.83-10.74-14.83-10.74,7.01-10.74,14.83,3.46,14.83,10.74,14.83Z"/>
+            <path d="M172.81,110.03c14.65,0,22.21,7.19,22.21,20.93v15.2c0,3.18,1.27,3.91,3,3.91h1.73v9.28l-2.37.09c-3.19.09-12.56,1-13.83-7.46-2.46,5-7.83,8.46-16.65,8.46-9.83,0-17.29-5.28-17.29-13.83s6.64-12.28,18.29-14.56l13.29-2.73c-.09-7.01-2.73-10.37-8.46-10.37-4.64,0-7.55,2.64-8.65,7.74l-13.65-.64c1.82-10.28,9.74-16.02,22.39-16.02ZM171.17,151.62c5.92-.09,10.19-4.46,10.19-13.2v-.64l-7.92,1.46c-5.73,1.09-9.83,2-9.83,6.92,0,3.09,2.55,5.46,7.55,5.46Z"/>
+            <path d="M226.05,120.49c-6.83,0-10.74,5.37-10.74,14.74s3.91,14.74,10.74,14.74c5.1,0,8.92-3.28,9.74-9.55l14.11.55c-1.27,12.01-11.01,19.47-23.84,19.47-15.02,0-24.75-10.01-24.75-25.21s9.74-25.21,24.75-25.21c12.47,0,22.2,7.19,23.48,18.93l-14.01.64c-.82-5.82-4.64-9.1-9.46-9.1Z"/>
+            <path d="M286.83,159.35v-21.93c-2.91,4.64-8.1,7.55-14.47,7.55-11.56,0-18.84-7.64-18.84-19.75v-14.11h13.65v10.74c0,7.83,3.28,12.38,8.83,12.38,6.83,0,10.83-4.55,10.83-12.38v-10.74h13.74v48.23h-13.74Z"/>
+            <path d="M400.59,121.22h-16.29v38.13h-13.74v-38.13h-16.38v-10.1h46.41v10.1Z"/>
+            <path d="M415.14,111.12l12.01,33.94,11.65-33.94h12.92l-18.93,52.87c-2.28,6.19-6.46,9.01-13.47,9.01h-8.64v-9.92h6.1c2.91,0,4.46-.91,5.37-3.28l1.18-2.91h-3.82l-17.38-45.77h13.01Z"/>
+            <path d="M475.57,120.49c-6.83,0-10.74,5.37-10.74,14.74s3.91,14.74,10.74,14.74c5.1,0,8.92-3.28,9.74-9.55l14.11.55c-1.27,12.01-11.01,19.47-23.84,19.47-15.02,0-24.75-10.01-24.75-25.21s9.74-25.21,24.75-25.21c12.47,0,22.21,7.19,23.48,18.93l-14.01.64c-.82-5.82-4.64-9.1-9.46-9.1Z"/>
+          </g>
+          <g fill="#a9c811">
+            <path d="M329.74,110.03c13.38,0,23.66,9.28,23.57,26.21v2.55h-34.04c.36,7.19,4.28,11.56,10.46,11.56,3.91,0,7.55-2.37,9.1-6.01l13.83.91c-2.91,9.37-11.92,15.2-22.93,15.2-15.02,0-24.75-10.01-24.75-25.21s9.74-25.21,24.75-25.21ZM339.48,130.5c-.73-7.28-4.91-10.37-9.74-10.37-5.82,0-9.65,3.91-10.37,10.37h20.11Z"/>
+            <rect x="309.79" y="94.62" width="38.72" height="9.36"/>
+            <rect x="319" y="81.55" width="38.72" height="9.36"/>
+          </g>
+        </svg>
+      </a>
+
+      <div class="day-strip__spacer" aria-hidden="true"></div>
+
+      <details class="hnav">
+        <summary aria-label="Калькуляторы прибыли"><svg class="hnav__ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span class="hnav__lbl">Калькуляторы</span><svg class="hnav__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></summary>
+        <div class="hnav__menu">
+          <a href="/calculator/" data-cta="nav_calc_ozon">Калькулятор Ozon<small>Прибыль товара, бесплатно</small></a>
+          <a href="/calculator/wb/" data-cta="nav_calc_wb">Калькулятор WB<small>Прибыль товара, бесплатно</small></a>
+          <a href="/calculator/nalogi/" data-cta="nav_calc_tax">Налоги 2027<small>УСН, АУСН или ОСНО</small></a>
+        </div>
+      </details>
+
+      <button type="button" class="theme-toggle" id="themeToggle"
+              aria-label="Сменить тему" title="Сменить тему">◐</button>
+
+      <a href="https://mp.raschetus.ru/register?utm_source=site&amp;utm_medium=header&amp;utm_campaign=calculator_tax" class="btn btn--sm btn--lime" data-cta="connect">Подключить</a>
+    </div>
+  </header>
+
+  <main class="calc">
+    <div class="calc__inner">
+
+      <!-- ===================== INTRO ===================== -->
+      <section class="calc__intro" aria-label="О калькуляторе">
+        <nav class="calc-mp" aria-label="Калькуляторы">
+          <a href="/calculator/">Ozon</a>
+          <a href="/calculator/wb/" class="calc-mp__wb">Wildberries</a>
+          <a href="/calculator/nalogi/" aria-current="page">Налоги 2027</a>
+        </nav>
+        <p class="eyebrow">расчётус · калькулятор налогов 2027</p>
+        <h1 class="calc__title">Какой налоговый режим выгоднее в&nbsp;2027&nbsp;году?<span class="tax-h1-sub">Калькулятор для продавцов Ozon и&nbsp;Wildberries — бесплатно, без регистрации</span></h1>
+      </section>
+
+      <!-- ===================== FORM ===================== -->
+      <section class="calc-card" aria-label="Ваши цифры">
+        <!-- ym-disable-keys keeps the typed sums out of the Metrika session replay -->
+        <form id="taxForm" class="ym-disable-keys" novalidate>
+
+          <div class="calc-mode" role="radiogroup" aria-label="Форма бизнеса">
+            <label><input type="radio" name="entity" value="ip" checked> <span>ИП</span></label>
+            <label><input type="radio" name="entity" value="ooo"> <span>ООО</span></label>
+          </div>
+
+          <div class="tax-grid2">
+            <div class="calc-field">
+              <label class="calc-label" for="fTurnover" id="turnoverLabel"></label>
+              <input class="calc-input" id="fTurnover" type="text" inputmode="numeric" autocomplete="off" aria-describedby="turnoverHint" data-money value="30 000 000">
+              <p class="calc-hint" id="turnoverHint"></p>
+            </div>
+            <div class="calc-field">
+              <label class="calc-label" for="fExp" id="expLabel"></label>
+              <input class="calc-input" id="fExp" type="text" inputmode="numeric" autocomplete="off" aria-describedby="expHint" data-money value="27 300 000">
+              <p class="calc-hint" id="expHint">Закупка, удержания площадок, реклама, прочее</p>
+              <button type="button" class="tax-link" id="expOne" hidden>Сложено из статей. Ввести одной суммой</button>
+            </div>
+          </div>
+          <p class="tax-sum" id="expSum" aria-live="polite"></p>
+
+          <details class="calc-more" id="taxMore">
+            <summary><span class="calc-more__badge">Уточнить: штат, НДС, 2026 год <span class="calc-more__arrow" aria-hidden="true">▾</span></span></summary>
+
+            <div class="tax-grid3">
+              <div class="calc-field">
+                <label class="calc-label" for="fStaff">Сотрудники, человек</label>
+                <input class="calc-input" id="fStaff" type="text" inputmode="numeric" autocomplete="off" data-money value="0">
+              </div>
+              <div class="calc-field">
+                <label class="calc-label" for="fPayroll" data-tip="Зарплата до вычета НДФЛ за год. Входит в расходы, взносы калькулятор добавит сам">Фонд оплаты за год, ₽</label>
+                <input class="calc-input" id="fPayroll" type="text" inputmode="numeric" autocomplete="off" data-money value="0" disabled>
+              </div>
+              <div class="calc-field">
+                <label class="calc-label" for="fVatShare" data-tip="Какая часть расходов куплена с НДС 22% и со счётом-фактурой: закупка у компаний на ОСНО, услуги площадок. Нужна для вариантов с НДС 22%. Закупаете без НДС — ставьте меньше">Расходы с НДС 22%, %</label>
+                <input class="calc-input" id="fVatShare" type="text" inputmode="decimal" autocomplete="off" value="95">
+              </div>
+            </div>
+
+            <fieldset class="tax-set">
+              <legend class="tax-set__title">Что было в 2026 году</legend>
+              <div class="tax-grid3">
+                <div class="calc-field">
+                  <label class="calc-label" for="fPrev" data-tip="Тоже деньги покупателей после скидок, за весь год и со всех площадок. От него зависит, платите ли вы НДС с 1 января. Пустое поле — такой же, как в 2027-м">Доход за 2026 год, ₽</label>
+                  <input class="calc-input" id="fPrev" type="text" inputmode="numeric" autocomplete="off" data-money placeholder="такой же">
+                </div>
+                <div class="calc-field">
+                  <label class="calc-label" for="fRegime">Режим</label>
+                  <select class="calc-input" id="fRegime">
+                    <option value="" selected>Не указан</option>
+                    <option value="usn_income">УСН «Доходы»</option>
+                    <option value="usn_income_expense">УСН «Доходы − расходы»</option>
+                    <option value="ausn">АУСН</option>
+                    <option value="other">ОСНО или другой</option>
+                  </select>
+                </div>
+                <div class="calc-field">
+                  <label class="calc-label" for="fRate" data-tip="Ваша ставка с учётом региональной льготы: 1–6% на «Доходах», 5–15% на «Доходах − расходах». Покажем, сколько вы платили бы по ней">Ставка УСН, %</label>
+                  <input class="calc-input" id="fRate" type="text" inputmode="decimal" autocomplete="off" disabled>
+                </div>
+                <div class="calc-field">
+                  <label class="calc-label" for="fStock" data-tip="Сколько вы заплатили за товар, который на 31 декабря 2026 года ещё не продан. При смене режима он может не попасть в расходы. Укажите и режим 2026 года">Оплаченный остаток, ₽</label>
+                  <input class="calc-input" id="fStock" type="text" inputmode="numeric" autocomplete="off" data-money value="0">
+                </div>
+                <div class="calc-field">
+                  <label class="calc-label" for="fVatSince" data-tip="Ставку 5% или 7% применяют не меньше 12 кварталов подряд, поэтому НДС 22% доступен не всем">НДС 5% или 7%</label>
+                  <select class="calc-input" id="fVatSince">
+                    <option value="" selected>Не плачу</option>
+                    <option value="2025">Плачу с 2025 года</option>
+                    <option value="2026">Плачу с 2026 года</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="tax-set">
+              <legend class="tax-set__title">Какие суммы вы знаете</legend>
+              <div class="tax-switches">
+                <div class="calc-mode" role="radiogroup" aria-label="Период сумм">
+                  <label><input type="radio" name="period" value="year" checked> <span>За год</span></label>
+                  <label><input type="radio" name="period" value="month"> <span>За месяц</span></label>
+                </div>
+                <div class="calc-mode" role="radiogroup" aria-label="Какой оборот вы знаете">
+                  <label><input type="radio" name="basis" value="buyer" checked> <span>Оборот после скидки площадки</span></label>
+                  <label><input type="radio" name="basis" value="seller"> <span>По моей цене, до скидки</span></label>
+                </div>
+              </div>
+              <div class="tax-grid2" id="discountField" hidden>
+                <div class="calc-field">
+                  <label class="calc-label" for="fDiscount" id="discountLabel" data-tip="СПП на Wildberries, скидка Ozon. Вычтем её из оборота и из удержаний: прибыль до налогов не изменится">Средняя скидка площадки, %</label>
+                  <input class="calc-input" id="fDiscount" type="text" inputmode="decimal" autocomplete="off" placeholder="например, 20">
+                  <p class="calc-hint">Для такого расчёта заполните расходы по статьям ниже</p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="tax-set">
+              <legend class="tax-set__title">Расходы по статьям, если удобнее так</legend>
+              <div class="calc-mode tax-unit" role="radiogroup" aria-label="В чём указать расходы">
+                <label><input type="radio" name="unit" value="rub" checked> <span>₽</span></label>
+                <label><input type="radio" name="unit" value="pct"> <span>% оборота</span></label>
+              </div>
+              <div class="tax-grid4">
+                <div class="calc-field">
+                  <label class="calc-label" for="fGoods" data-tip="Себестоимость товара, который продадите, с доставкой до склада">Закупка</label>
+                  <input class="calc-input" id="fGoods" type="text" inputmode="decimal" autocomplete="off">
+                </div>
+                <div class="calc-field">
+                  <label class="calc-label" for="fMarket" id="marketLabel">Удержания площадок</label>
+                  <input class="calc-input" id="fMarket" type="text" inputmode="decimal" autocomplete="off">
+                </div>
+                <div class="calc-field">
+                  <label class="calc-label" for="fAds">Реклама</label>
+                  <input class="calc-input" id="fAds" type="text" inputmode="decimal" autocomplete="off">
+                </div>
+                <div class="calc-field">
+                  <label class="calc-label" for="fOther" data-tip="Упаковка, аренда, сервисы, бухгалтер. Зарплату укажите выше, в фонде оплаты">Прочее без зарплаты</label>
+                  <input class="calc-input" id="fOther" type="text" inputmode="decimal" autocomplete="off">
+                </div>
+              </div>
+            </fieldset>
+          </details>
+
+          <div class="calc-error" id="taxError" role="alert" hidden></div>
+
+          <div class="calc-submit">
+            <button type="submit" class="btn btn--lime btn--lg" id="taxBtn">Сравнить режимы</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ===================== RESULT ===================== -->
+      <section class="calc-result ym-hide-content" id="taxResult" hidden aria-label="Результат расчёта">
+        <p class="tax-stale" id="taxStale" role="status" hidden></p>
+
+        <div class="tax-best" id="taxBest"></div>
+
+        <section class="tax-chart" aria-label="График режимов по обороту">
+          <div class="tax-chart__head">
+            <h2 class="calc-block__title">Налог за год при разном обороте</h2>
+            <div class="calc-mode tax-unit2" role="radiogroup" aria-label="Что показывать на графике">
+              <label><input type="radio" name="chartUnit" value="rub" checked> <span>в рублях</span></label>
+              <label><input type="radio" name="chartUnit" value="pct"> <span>в % оборота</span></label>
+            </div>
+          </div>
+          <p class="tax-now" id="taxNow"></p>
+          <div class="tax-chart__plot" id="chartPlot"></div>
+          <div class="tax-band" id="chartBand" aria-hidden="true"></div>
+          <div class="tax-slider tax-slider--axis" id="axisSlider">
+            <input type="range" id="sTurnover" aria-label="Оборот за год">
+            <div class="tax-slider__cap"><span>Оборот за год</span><output for="sTurnover" id="oTurnover"></output></div>
+          </div>
+          <p class="tax-band__legend" id="chartLegend"></p>
+          <div class="tax-sliders">
+            <div class="tax-slider"><label for="sExp">Расходы по документам</label><output for="sExp" id="oExp"></output><input type="range" id="sExp" min="0" max="130" step="1"></div>
+          </div>
+          <details class="calc-faq tax-how">
+            <summary>Те же суммы таблицей</summary>
+            <div class="calc-models tax-table" id="chartTable"></div>
+          </details>
+          <p class="tax-sr" id="taxSay" role="status"></p>
+        </section>
+
+        <div class="calc-block">
+          <h2 class="calc-block__title">Все режимы, от выгодного к дорогому</h2>
+          <div class="tax-list" id="taxList"></div>
+        </div>
+
+        <div class="calc-offer">
+          <div class="calc-offer__text">
+            <p class="calc-offer__title">Расчёт верен, если верны расходы</p>
+            <p class="calc-offer__sub">Расчётус соберёт их из отчётов Ozon и WB.</p>
+          </div>
+          <div class="calc-offer__action">
+            <a href="https://mp.raschetus.ru/register?utm_source=site&amp;utm_medium=calculator&amp;utm_campaign=calculator_tax&amp;utm_content=offer" class="btn btn--lime btn--lg calc-offer__btn" data-cta="calc_offer">Подключить магазин</a>
+          </div>
+        </div>
+
+        <div class="calc-block" id="taxWasBlock" hidden>
+          <h2 class="calc-block__title">Налог за год: 2026 и 2027</h2>
+          <div class="calc-targets tax-was" id="taxWas"></div>
+        </div>
+
+        <div class="calc-block" id="taxDocsBlock" hidden>
+          <details class="calc-faq">
+            <summary>Что будет, если документов меньше</summary>
+            <div class="tax-docs-body">
+              <p class="tax-lead" id="taxDocsLead"></p>
+              <div class="calc-models tax-docs" id="taxDocs"></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="calc-block" id="taxStepsBlock" hidden>
+          <h2 class="calc-block__title">Что сделать и до какого числа</h2>
+          <ol class="tax-steps" id="taxSteps"></ol>
+        </div>
+
+        <div class="calc-block">
+          <p class="tax-lead">Это оценка. Перед подачей уведомления проверьте итог с бухгалтером.</p>
+        </div>
+      </section>
+
+      <!-- ===================== SEO CONTENT ===================== -->
+      <section class="calc-seo" aria-label="Справка">
+        <h2>Вопросы и ответы</h2>
+        <details class="calc-faq">
+          <summary>С какого дохода селлер на УСН платит НДС в 2027 году?</summary>
+          <p>С 20 млн ₽ в год. Порог 15 млн ₽ был в прошлогоднем законе, летом 2026 года его отменили. Если доход за 2026 год больше 20 млн ₽, НДС платится с 1 января 2027 года, даже если оборот в 2027-м станет меньше. Если порог пройден среди года — с 1-го числа следующего месяца.</p>
+        </details>
+        <details class="calc-faq">
+          <summary>Что считать доходом: продажи или выплаты маркетплейса?</summary>
+          <p>Продажи: сколько заплатил покупатель после всех скидок, до удержаний площадки. Покупатель отдал 1 000 ₽, площадка удержала 450 ₽, на счёт пришло 550 ₽ — доход 1 000 ₽. На Ozon берите «Реализовано на сумму» минус возвраты, плюс выплаты партнёров и компенсации. На Wildberries — строку «Продажа». Скидка WB там уже вычтена, прибавлять её не нужно. «К перечислению» — не доход, это деньги уже после удержаний.</p>
+        </details>
+        <details class="calc-faq">
+          <summary>Что выгоднее селлеру: УСН 6% или 15%?</summary>
+          <p>Зависит от доли расходов, на которые есть документы. Для ИП без сотрудников и без НДС граница — около 64–65% оборота: выше неё выгоднее 15%. С НДС 5% граница ближе к 60%. Удержания площадки складывайте с закупкой: без них доля расходов выглядит меньше, чем на самом деле.</p>
+        </details>
+        <details class="calc-faq">
+          <summary>Сохранится ли льготная ставка УСН в моём регионе?</summary>
+          <p>Для торговли — нет. С 1 января 2027 года пониженные ставки остались только у видов деятельности из закрытого списка в Налоговом кодексе, и торговли в нём нет. Региональный закон это не меняет. Льготу могут сохранить производители, чей код есть в списке и чей регион ввёл для него ставку.</p>
+        </details>
+        <details class="calc-faq">
+          <summary>Можно ли продавать на маркетплейсах на АУСН?</summary>
+          <p>Да, если товар ваш и вы не посредник. Доход — до 60 млн ₽ в год, сотрудников — не больше пяти, все счета — в банках из списка ФНС, зарплата безналичная, регион участвует в эксперименте. НДС с продаж и взносов ИП за себя нет. Эксперимент идёт до 31 декабря 2027 года, закона о продлении пока нет.</p>
+        </details>
+        <details class="calc-faq">
+          <summary>До какого числа сменить режим на 2027 год?</summary>
+          <p>Сменить 6% на 15% или обратно можно раз в год, с 1 января. Уведомление подают до 30 декабря предыдущего года. С УСН на АУСН переходят с 1-го числа любого месяца, с ОСНО — только с 1 января. На УСН с другого режима тоже переходят с 1 января, для 2027 года срок уведомления — 11 января.</p>
+        </details>
+        <details class="calc-faq">
+          <summary>Станет ли расходом товар, который я оплатил в 2026 году?</summary>
+          <p>Если вы были на УСН 6% и переходите на 15%, товар, оплаченный до конца 2026 года, в расходы не попадёт. На АУСН — тоже. Если вы и были на 15%, он станет расходом, когда вы его продадите. Поэтому при большом остатке первый год на новом режиме выходит дороже следующих: укажите остаток в калькуляторе, под кнопкой «Уточнить».</p>
+        </details>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a href="/" class="logo" aria-label="Расчётус">
+          <img class="logo__badge" src="/assets/img/badge.svg" alt="" width="28" height="28">
+          <svg class="logo__word logo__word--sm" viewBox="97.46 81.55 401.96 91.46" role="img" aria-label="расчётус">
+            <g fill="currentColor">
+              <path d="M97.46,111.12h13.01l.27,7.19c2.64-5.37,7.73-8.28,14.38-8.28,13.65,0,20.66,11.01,20.66,25.21s-7.01,25.21-20.66,25.21c-6.28,0-11.19-2.82-14.01-8.01v20.57h-13.65v-61.88ZM120.94,150.07c7.37,0,10.74-6.83,10.74-14.83s-3.55-14.83-10.74-14.83-10.74,7.01-10.74,14.83,3.46,14.83,10.74,14.83Z"/>
+              <path d="M172.81,110.03c14.65,0,22.21,7.19,22.21,20.93v15.2c0,3.18,1.27,3.91,3,3.91h1.73v9.28l-2.37.09c-3.19.09-12.56,1-13.83-7.46-2.46,5-7.83,8.46-16.65,8.46-9.83,0-17.29-5.28-17.29-13.83s6.64-12.28,18.29-14.56l13.29-2.73c-.09-7.01-2.73-10.37-8.46-10.37-4.64,0-7.55,2.64-8.65,7.74l-13.65-.64c1.82-10.28,9.74-16.02,22.39-16.02ZM171.17,151.62c5.92-.09,10.19-4.46,10.19-13.2v-.64l-7.92,1.46c-5.73,1.09-9.83,2-9.83,6.92,0,3.09,2.55,5.46,7.55,5.46Z"/>
+              <path d="M226.05,120.49c-6.83,0-10.74,5.37-10.74,14.74s3.91,14.74,10.74,14.74c5.1,0,8.92-3.28,9.74-9.55l14.11.55c-1.27,12.01-11.01,19.47-23.84,19.47-15.02,0-24.75-10.01-24.75-25.21s9.74-25.21,24.75-25.21c12.47,0,22.2,7.19,23.48,18.93l-14.01.64c-.82-5.82-4.64-9.1-9.46-9.1Z"/>
+              <path d="M286.83,159.35v-21.93c-2.91,4.64-8.1,7.55-14.47,7.55-11.56,0-18.84-7.64-18.84-19.75v-14.11h13.65v10.74c0,7.83,3.28,12.38,8.83,12.38,6.83,0,10.83-4.55,10.83-12.38v-10.74h13.74v48.23h-13.74Z"/>
+              <path d="M400.59,121.22h-16.29v38.13h-13.74v-38.13h-16.38v-10.1h46.41v10.1Z"/>
+              <path d="M415.14,111.12l12.01,33.94,11.65-33.94h12.92l-18.93,52.87c-2.28,6.19-6.46,9.01-13.47,9.01h-8.64v-9.92h6.1c2.91,0,4.46-.91,5.37-3.28l1.18-2.91h-3.82l-17.38-45.77h13.01Z"/>
+              <path d="M475.57,120.49c-6.83,0-10.74,5.37-10.74,14.74s3.91,14.74,10.74,14.74c5.1,0,8.92-3.28,9.74-9.55l14.11.55c-1.27,12.01-11.01,19.47-23.84,19.47-15.02,0-24.75-10.01-24.75-25.21s9.74-25.21,24.75-25.21c12.47,0,22.21,7.19,23.48,18.93l-14.01.64c-.82-5.82-4.64-9.1-9.46-9.1Z"/>
+            </g>
+            <g fill="#a9c811">
+              <path d="M329.74,110.03c13.38,0,23.66,9.28,23.57,26.21v2.55h-34.04c.36,7.19,4.28,11.56,10.46,11.56,3.91,0,7.55-2.37,9.1-6.01l13.83.91c-2.91,9.37-11.92,15.2-22.93,15.2-15.02,0-24.75-10.01-24.75-25.21s9.74-25.21,24.75-25.21ZM339.48,130.5c-.73-7.28-4.91-10.37-9.74-10.37-5.82,0-9.65,3.91-10.37,10.37h20.11Z"/>
+              <rect x="309.79" y="94.62" width="38.72" height="9.36"/>
+              <rect x="319" y="81.55" width="38.72" height="9.36"/>
+            </g>
+          </svg>
+        </a>
+        <p class="footer__tag">Автоматизатор прибыли для продавцов.</p>
+        <div class="footer__social" aria-label="Наши каналы">
+          <a class="footer__social-link" href="https://t.me/+xFvrkNuvMwJlNWJi" target="_blank" rel="noopener" aria-label="Telegram">
+            <img src="/assets/img/telegram.png" alt="" width="26" height="26" loading="lazy">
+          </a>
+          <a class="footer__social-link" href="https://max.ru/join/67xusMM6ZoqiAVRrtHFl0Cbkvway0GDgukFH06FK2XU" target="_blank" rel="noopener" aria-label="MAX">
+            <img src="/assets/img/max.png" alt="" width="26" height="26" loading="lazy">
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer__col" aria-label="Инструменты">
+        <div class="footer__col-h">Инструменты</div>
+        <a href="/calculator/">Калькулятор прибыли Ozon</a>
+        <a href="/calculator/wb/">Калькулятор прибыли WB</a>
+        <a href="/calculator/nalogi/">Калькулятор налогов 2027</a>
+        <a href="/unit-ekonomika/">Юнит-экономика</a>
+        <a href="/opiu/">Прибыли и убытки</a>
+        <a href="/reklama/">Реклама и ДРР</a>
+        <a href="/akcii/">Акции Ozon</a>
+        <a href="/postavki/">Планирование поставок</a>
+      </nav>
+
+      <nav class="footer__col" aria-label="Компания">
+        <div class="footer__col-h">Компания</div>
+        <a href="/docs/" target="_blank" rel="noopener">База знаний</a>
+        <a href="https://mp.raschetus.ru/info/offer">Оферта</a>
+        <a href="https://mp.raschetus.ru/info/policy">Политика конфиденциальности</a>
+      </nav>
+
+      <div class="footer__req">
+        <div class="footer__req-title">Реквизиты</div>
+        <p>ИП Ким Алина</p>
+        <p>ИНН 504411444638</p>
+        <p>ОГРНИП 326508100471844</p>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 Расчётус</span>
+      <span>посчитано · сходится · точка</span>
+    </div>
+  </footer>
+
+  <script src="/assets/calc-tax-chart.js?v=20261217c" defer></script>
+  <script src="/assets/calc-tax.js?v=20261217i" defer></script>
+  <script src="/assets/track.js?v=20261216" defer></script>
+  <script src="/assets/nav.js?v=2026120601" defer></script>
+  <script src="/assets/promo.js?v=2026120601" defer></script>
+</body>
+</html>
