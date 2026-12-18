@@ -63,6 +63,23 @@
   var EXP = { goods: $('fGoods'), marketplace: $('fMarket'), ads: $('fAds'), other: $('fOther') };
   function radio(name) { return form.querySelector('input[name="' + name + '"]:checked').value; }
   function eachExp(fn) { Object.keys(EXP).forEach(function (k) { fn(EXP[k], k); }); }
+  /* One filled article is enough: the total is then their sum and is not typed by hand. */
+  function byArticles() { return Object.keys(EXP).some(function (k) { return EXP[k].value.trim() !== ''; }); }
+  /* The sum typed in one field outlives the articles: they only cover it. */
+  var oneSum = num($('fExp'));
+  $('fExp').addEventListener('input', function () { oneSum = num($('fExp')); });
+  /* The discount lowers only the platform's deductions, so one sum for all expenses gives a wrong tax. */
+  function needArticles() {
+    return radio('basis') === 'seller' && Object.keys(EXP).some(function (k) { return num(EXP[k]) === null; });
+  }
+  var NEED_ARTICLES = 'Для расчёта по вашей цене до скидки заполните все четыре статьи расходов. Если какой-то нет, поставьте 0.';
+  /* Documented expenses in rubles of the typed period, salaries aside. */
+  function typedExpenses() {
+    if (!byArticles()) return num($('fExp')) || 0;
+    var sum = 0;
+    eachExp(function (el) { sum += num(el) || 0; });
+    return radio('unit') === 'pct' ? (num($('fTurnover')) || 0) * sum / 100 : sum;
+  }
 
   form.querySelectorAll('[data-money]').forEach(function (el) { el.addEventListener('input', function () { group(el); }); });
   eachExp(function (el) { el.addEventListener('input', function () { if (radio('unit') === 'rub') group(el); }); });
@@ -74,7 +91,7 @@
       var toRub = radio('unit') === 'rub';
       eachExp(function (el) {
         var v = num(el);
-        if (v === null || !t) { el.value = ''; return; }
+        if (v === null || !t) { if (!t) el.value = ''; return; }
         if (toRub) setMoney(el, v * t / 100); else el.value = fmtDec.format(v / t * 100).replace(SPACES, '');
       });
     });
@@ -82,25 +99,30 @@
   var TIPS = {
     buyer: 'Ваша цена 1 000 ₽, скидка площадки 200 ₽, покупатель заплатил 800 ₽ — вводите 800. На УСН 6% налог будет 48 ₽, а не 60. Ozon: «Реализовано на сумму» минус возвраты, плюс выплаты партнёров и компенсации. WB: строка «Продажа». «К перечислению» не подходит: это деньги уже после удержаний',
     seller: 'Продажи по вашей цене до СПП и скидки Ozon, за вычетом возвратов. Скидку укажите рядом: калькулятор сам посчитает, сколько заплатили покупатели',
+    expenses: 'Всё, на что есть документы: закупка с доставкой до склада, удержания площадок (комиссия, логистика, хранение, эквайринг), реклама, упаковка, аренда, сервисы. Зарплату сюда не включайте, она указывается отдельно в «Уточнить»',
+    expensesSeller: ' Удержания берите от вашей цены, до скидки: её калькулятор вычтет сам',
     marketBuyer: 'Сколько площадка удержала на деле: комиссия уже за вычетом скидки, логистика, хранение, эквайринг. Без рекламы',
     marketSeller: 'Комиссия от вашей цены, до скидки, плюс логистика, хранение, эквайринг. Скидку калькулятор вычтет сам. Без рекламы'
   };
   function showLabels() {
     var seller = radio('basis') === 'seller';
-    var label = $('turnoverLabel');
-    label.textContent = (seller ? 'Продажи по вашей цене, до СПП и скидок' : 'Заплатили покупатели, после СПП и скидок') + ', ₽ ' + (radio('period') === 'month' ? 'за месяц' : 'за год');
-    label.setAttribute('data-tip', TIPS[seller ? 'seller' : 'buyer']);
+    var period = radio('period') === 'month' ? ' за месяц, ₽' : ' за год, ₽';
+    $('turnoverLabel').textContent = (seller ? 'Продажи по вашей цене' : 'Оборот') + period;
+    $('turnoverLabel').setAttribute('data-tip', TIPS[seller ? 'seller' : 'buyer']);
+    $('turnoverHint').textContent = seller ? 'До СПП и скидки Ozon, без возвратов' : 'Деньги покупателей после скидки площадки';
+    $('expLabel').textContent = 'Расходы по документам' + period;
+    $('expLabel').setAttribute('data-tip', TIPS.expenses + (seller ? '.' + TIPS.expensesSeller : ''));
     $('marketLabel').setAttribute('data-tip', TIPS[seller ? 'marketSeller' : 'marketBuyer']);
     $('discountField').hidden = !seller;
-    $('turnoverGrid').classList.toggle('tax-grid3--buyer', !seller);
   }
   form.querySelectorAll('input[name="basis"]').forEach(function (r) { r.addEventListener('change', showLabels); });
   form.querySelectorAll('input[name="period"]').forEach(function (r) {
     r.addEventListener('change', function () {
       var k = radio('period') === 'month' ? 1 / 12 : 12;
-      var fields = [$('fTurnover')];
+      var fields = [$('fTurnover'), $('fExp')];
       if (radio('unit') === 'rub') eachExp(function (el) { fields.push(el); });
       fields.forEach(function (el) { var v = num(el); if (v !== null) setMoney(el, v * k); });
+      if (oneSum !== null) oneSum *= k;
       showLabels();
     });
   });
@@ -109,24 +131,35 @@
     $('fRate').value = v === 'usn_income' ? '6' : (v === 'usn_income_expense' ? '15' : '');
   });
 
+  $('expOne').addEventListener('click', function () {
+    if (oneSum === null) oneSum = typedExpenses();
+    eachExp(function (el) { el.value = ''; });
+    onEdit();
+    $('fExp').focus();
+  });
+
   function syncFields() {
+    var articles = byArticles();
+    if (!articles && $('fExp').readOnly) { if (oneSum === null) $('fExp').value = ''; else setMoney($('fExp'), oneSum); }
+    $('fExp').readOnly = articles;
+    $('expOne').textContent = 'Сложено из статей. Ввести одной суммой' + (oneSum === null ? '' : ': ' + rub(oneSum));
+    $('expOne').hidden = !articles;
+    $('expHint').hidden = articles;
+    if (articles) setMoney($('fExp'), typedExpenses());
     var staff = num($('fStaff')) || 0;
     $('fPayroll').disabled = staff < 1;
     var regime = $('fRegime').value;
     $('fRate').disabled = regime !== 'usn_income' && regime !== 'usn_income_expense';
 
-    /* Subtotal of the typed numbers, so a slip in one field is seen before the calculation. */
+    /* What is left before taxes, so a slip in a field is seen before the calculation. */
     var months = radio('period') === 'month' ? 12 : 1;
     var year = (num($('fTurnover')) || 0) * months;
-    var sum = 0;
-    eachExp(function (el) { sum += num(el) || 0; });
-    var expenses = (radio('unit') === 'pct' ? year * sum / 100 : sum * months) + (staff > 0 ? num($('fPayroll')) || 0 : 0);
+    var expenses = typedExpenses() * months + (staff > 0 ? num($('fPayroll')) || 0 : 0);
     var left = year - expenses;
     var cut = radio('basis') === 'seller' ? year * (num($('fDiscount')) || 0) / 100 : 0;
     $('expSum').innerHTML = year > 0
-      ? (cut ? 'Покупатели заплатят <b>' + esc(short(year - cut)) + '</b>, удержания станут меньше на <b>' + esc(short(cut)) + '</b>. Расходы за год' : 'Расходы за год') +
-        (staff > 0 ? ' с зарплатой' : '') + ' — <b>' + esc(short(expenses - cut)) + '</b>' + (cut ? '' : ' (' + esc(pct(expenses / year * 100)) + ')') +
-        '. До налогов остаётся <b class="' + (left < 0 ? 'neg' : '') + '">' + esc(short(left)) + '</b>.'
+      ? (cut ? 'Покупатели заплатят <b>' + esc(short(year - cut)) + '</b>. ' : 'Расходы' + (staff > 0 ? ' с зарплатой' : '') + ' — <b>' + esc(pct(expenses / year * 100)) + '</b> оборота. ') +
+        (needArticles() ? '' : 'До налогов остаётся <b class="' + (left < 0 ? 'neg' : '') + '">' + esc(short(left)) + '</b>' + (months > 1 ? ' за год' : '') + '.')
       : '';
   }
 
@@ -134,7 +167,7 @@
   function payload() {
     var staff = num($('fStaff')) || 0;
     var p = {
-      entity: radio('entity'), period: radio('period'), expense_unit: radio('unit'),
+      entity: radio('entity'), period: radio('period'), expense_unit: byArticles() ? radio('unit') : 'rub',
       turnover: num($('fTurnover')), turnover_basis: radio('basis'), platform_discount_pct: radio('basis') === 'seller' ? num($('fDiscount')) : null,
       income_2026: num($('fPrev')),
       employees: staff, payroll: staff > 0 ? num($('fPayroll')) || 0 : 0,
@@ -144,7 +177,9 @@
       paid_stock: num($('fStock')) || 0,
       reduced_vat_since: $('fVatSince').value || null
     };
-    eachExp(function (el, k) { p[k] = num(el) || 0; });
+    /* One sum goes as the platform's deductions: only they shrink by the platform discount, the rest of the law sees the total. */
+    if (byArticles()) eachExp(function (el, k) { p[k] = num(el) || 0; });
+    else p.marketplace = num($('fExp')) || 0;
     Object.keys(p).forEach(function (k) { if (p[k] === null) delete p[k]; });
     return p;
   }
@@ -153,6 +188,14 @@
   var btn = $('taxBtn');
   var result = $('taxResult');
   var CALM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Fields in sight; an error in any other opens «Уточнить». */
+  var IN_SIGHT = ['entity', 'turnover'];
+  function serverError(errors) {
+    var key = Object.keys(errors)[0];
+    if (key === 'marketplace' && !byArticles()) return 'Проверьте расходы: число от 0 до 2 млрд ₽.';
+    if (IN_SIGHT.indexOf(key) < 0) $('taxMore').open = true;
+    return errors[key][0];
+  }
   function showError(msg) { errBox.textContent = msg; errBox.hidden = false; }
   function setNotice(text, dim) {
     $('taxStale').textContent = nb(text);
@@ -160,14 +203,19 @@
     result.classList.toggle('is-stale', !!dim);
   }
 
-  var EXAMPLE = 'Это пример: ИП без сотрудников, оборот 30 млн ₽. Подставьте свои цифры или подвигайте ползунки.';
+  var EXAMPLE = 'Это пример: ИП без сотрудников, оборот 30 млн ₽, расходы 27,3 млн ₽. Подставьте свои цифры или подвигайте ползунки.';
   var state = { data: null, turnoverRate: 1, request: null, edits: 0 };
 
   /* who: 'page' — the example on load, 'button' — the form, 'slider' — keeps the axis and stays in place */
   function submit(who) {
     errBox.hidden = true;
     var p = payload();
-    if (!p.turnover) { if (who === 'button') showError('Укажите, сколько заплатили покупатели.'); return; }
+    if (!p.turnover) { if (who === 'button') showError('Укажите оборот: сколько заплатили покупатели.'); return; }
+    if (needArticles()) {
+      if (who === 'button') { $('taxMore').open = true; showError(NEED_ARTICLES); }
+      return;
+    }
+    if (who === 'button' && num($('fExp')) === null) { showError('Укажите расходы по документам. Если документов нет, поставьте 0.'); return; }
     if (who === 'slider' && state.data) p.chart_max = state.data.chart.max;
     if (state.request) state.request.abort();
     var request = state.request = new AbortController();
@@ -194,7 +242,7 @@
           return;
         }
         if (who === 'page') return;
-        var text = b.errors ? b.errors[Object.keys(b.errors)[0]][0]
+        var text = b.errors ? serverError(b.errors)
           : res.status === 429 ? 'Слишком много расчётов подряд — подождите минуту и попробуйте снова.'
             : b.error || 'Не удалось выполнить расчёт. Попробуйте ещё раз чуть позже.';
         if (who === 'button') showError(text); else setNotice(text, true);
@@ -215,9 +263,11 @@
   function changed() {
     syncFields();
     showSliders();
-    if (!result.hidden) setNotice('Цифры изменились. Нажмите «Сравнить режимы», чтобы обновить расчёт.', true);
+    var stop = needArticles();
+    if (stop && state.request) state.request.abort();
+    if (!result.hidden) setNotice(stop ? NEED_ARTICLES : 'Цифры изменились. Нажмите «Сравнить режимы», чтобы обновить расчёт.', true);
   }
-  function onEdit() { state.edits++; changed(); }
+  function onEdit() { state.edits++; mix = null; errBox.hidden = true; changed(); }
   form.addEventListener('submit', function (e) { e.preventDefault(); submit('button'); });
   form.addEventListener('input', onEdit);
   form.addEventListener('change', onEdit);
@@ -236,60 +286,39 @@
     el.setAttribute('aria-valuetext', text);
   }
   function yearly() { return (num($('fTurnover')) || 0) * (radio('period') === 'month' ? 12 : 1); }
-  function expensePct() {
-    var sum = 0;
-    eachExp(function (el) { sum += num(el) || 0; });
-    var t = num($('fTurnover'));
-    return radio('unit') === 'pct' ? sum : (t ? sum / t * 100 : 0);
-  }
+  function expensePct() { var t = num($('fTurnover')); return t ? typedExpenses() / t * 100 : 0; }
   /* The form is the source of truth: sliders only show it. A value above the slider's end stays in the form. */
   function showSliders() {
+    $('sTurnover').disabled = $('sExp').disabled = needArticles();
     var buyers = yearly() * state.turnoverRate;
     setSlider('sTurnover', buyers, 'oTurnover', short(buyers));
-    setSlider('sExp', expensePct(), 'oExp', pct(expensePct()));
-    setSlider('sVat', num($('fVatShare')) || 0, 'oVat', pct(num($('fVatShare')) || 0));
-    setSlider('sStaff', num($('fStaff')) || 0, 'oStaff', fmtInt.format(num($('fStaff')) || 0));
-    var pay = $('fPayroll').disabled ? 0 : num($('fPayroll')) || 0;
-    setSlider('sPay', pay, 'oPay', short(pay));
-    setSlider('sStock', num($('fStock')) || 0, 'oStock', short(num($('fStock')) || 0));
-    var noRegime = !$('fRegime').value;
-    $('sStock').disabled = noRegime;
-    $('needRegime').hidden = !noRegime;
+    setSlider('sExp', expensePct(), 'oExp', short(expensePct() / 100 * yearly()) + ', ' + pct(expensePct()) + ' оборота');
   }
-  $('needRegime').addEventListener('click', function () {
-    $('fRegime').scrollIntoView({ behavior: CALM ? 'auto' : 'smooth', block: 'center' });
-    $('fRegime').focus({ preventScroll: true });
-  });
 
-  var shares = null; /* expense structure at the start of a drag: at zero it could not be restored */
-  function keepShares() {
-    var total = expensePct();
-    if (total > 0) { shares = {}; eachExp(function (el, k) { shares[k] = (num(el) || 0) / (radio('unit') === 'pct' ? 1 : (num($('fTurnover')) || 1) / 100) / total; }); }
+  /* Expenses at the start of a drag: their share of the turnover and the split between articles, or zero would erase both. */
+  var mix = null;
+  function keepMix() {
+    var total = typedExpenses(), t = num($('fTurnover')) || 0, toRub = radio('unit') === 'pct' ? t / 100 : 1;
+    mix = { level: t ? total / t : 0, split: {} };
+    eachExp(function (el, k) { mix.split[k] = total ? (num(el) || 0) * toRub / total : 0.25; });
   }
-  function writeExp(total) {
+  function writeExpenses() {
     var t = num($('fTurnover')) || 0;
+    if (!byArticles()) { oneSum = mix.level * t; setMoney($('fExp'), oneSum); return; }
     eachExp(function (el, k) {
-      var v = total * (shares ? shares[k] : 0.25);
-      if (radio('unit') === 'pct') el.value = fmtDec.format(v).replace(SPACES, ''); else setMoney(el, v * t / 100);
+      var part = mix.level * mix.split[k];
+      if (radio('unit') === 'pct') el.value = fmtDec.format(part * 100).replace(SPACES, ''); else setMoney(el, part * t);
     });
   }
 
   var MOVES = {
+    /* Expenses keep their share of the turnover, as on the chart. */
     sTurnover: function (v) {
-      var before = num($('fTurnover')) || 0;
       /* Rounded down: one ruble over a limit would already be the other side of it. */
-      var typed = Math.floor(v / state.turnoverRate / (radio('period') === 'month' ? 12 : 1) + 1e-6);
-      setMoney($('fTurnover'), typed);
-      if (radio('unit') === 'rub' && before) eachExp(function (el) { setMoney(el, (num(el) || 0) / before * typed); });
+      setMoney($('fTurnover'), Math.floor(v / state.turnoverRate / (radio('period') === 'month' ? 12 : 1) + 1e-6));
+      writeExpenses();
     },
-    sExp: writeExp,
-    sVat: function (v) { $('fVatShare').value = v; },
-    sStaff: function (v) { $('fStaff').value = v; if (v < 1) $('fPayroll').value = '0'; },
-    sPay: function (v) {
-      if (v > 0 && !(num($('fStaff')) > 0)) $('fStaff').value = '1';
-      setMoney($('fPayroll'), v);
-    },
-    sStock: function (v) { setMoney($('fStock'), v); }
+    sExp: function (v) { mix.level = v / 100; writeExpenses(); }
   };
 
   var waiting = null, waitsSince = 0, moved = false;
@@ -304,8 +333,9 @@
   Object.keys(MOVES).forEach(function (id) {
     var el = $(id);
     el.addEventListener('input', function () {
+      if (needArticles()) return;
       if (!moved) { moved = true; goal('calc_tax_slider'); }
-      if (id === 'sExp' && !shares) keepShares();
+      if (!mix) keepMix();
       MOVES[id](Number(el.value));
       state.edits++;
       syncFields();
@@ -316,7 +346,6 @@
       ask(id !== 'sTurnover');
     });
   });
-  eachExp(function (el) { el.addEventListener('input', function () { shares = null; }); });
 
   /* While the turnover slider moves, the answer and the list come from the points already received. */
   function renderPoint(turnover) {
@@ -341,6 +370,23 @@
   var cardHeight = 0;
   window.addEventListener('resize', function () { cardHeight = 0; $('taxBest').style.minHeight = ''; });
 
+  /* From which documented expenses the winner changes: the server sends the share, here it turns into rubles. */
+  function borderText(d, best) {
+    var docs = d.sensitivity && d.sensitivity.documents;
+    if (!docs) return '';
+    var sw = docs.switches[0];
+    if (!sw) return 'Останется самым выгодным, даже если расходов по документам будет вдвое меньше.';
+    var limit = (d.inputs.expenses - d.inputs.payroll) * sw.below_pct / 100;
+    return best.title + ' выгоднее, чем ' + sw.title + ', пока расходы по документам больше примерно ' +
+      (limit >= 1e6 ? fmtOne.format(limit / 1e6) + ' млн ₽' : rub(Math.round(limit / 1e4) * 1e4)) + (radio('period') === 'month' ? ' в год' : '') +
+      (d.inputs.payroll > 0 ? ', без зарплаты' : '') + (state.turnoverRate < 1 ? ', уже без скидки площадки' : '') + '.';
+  }
+  /* The share of purchases with VAT is out of sight in the form, but it decides these regimes. */
+  function vatText(d, best) {
+    return /vat22|osno/.test(best.id) && d.inputs.turnover > d.inputs.profit
+      ? 'Считаем, что ' + pct(num($('fVatShare')) || 0) + ' расходов — с НДС 22% и счётом-фактурой. Если у вас иначе, поправьте долю в «Уточнить».' : '';
+  }
+
   function renderBest(d, open) {
     var best = open[0], worst = open[open.length - 1];
     var warn = d.inputs.profit <= 0
@@ -351,6 +397,7 @@
       '<p class="tax-best__title">' + esc(best.title) + '</p>' +
       '<p class="tax-best__sum">' + esc(rub(best.total)) + '</p>' +
       '<p class="tax-best__why">' + esc(d.best_why) + '</p>' +
+      [borderText(d, best), vatText(d, best)].map(function (t) { return t && '<p class="tax-best__why">' + esc(t) + '</p>'; }).join('') +
       (warn ? '<p class="tax-best__why neg">' + esc(warn) + '</p>' : '') +
       '<dl class="tax-best__facts">' +
       fact('От оборота', pct(best.pct_of_turnover)) +
@@ -408,12 +455,9 @@
     var docs = d.sensitivity.documents;
     $('taxDocsBlock').hidden = !docs;
     if (!docs) return;
-    var sw = docs.switches[0];
     var border = d.sensitivity.vat_share_border_pct;
-    $('taxDocsLead').textContent = nb((sw
-      ? 'Сейчас выгоднее ' + best.title + '. Если документы есть меньше чем на ' + sw.below_pct + '% ваших расходов, выгоднее станет ' + sw.title + '.'
-      : best.title + ': выгоднее всего даже тогда, когда документов вдвое меньше.') +
-      (border ? ' НДС 22% на УСН выгоднее пониженной ставки, если с НДС куплено не меньше ' + border + '% расходов.' : ''));
+    $('taxDocsLead').hidden = !border;
+    $('taxDocsLead').textContent = border ? nb('НДС 22% на УСН выгоднее пониженной ставки, если с НДС куплено не меньше ' + border + '% расходов.') : '';
     $('taxDocs').innerHTML = '<div class="calc-models__wrap"><table><thead><tr><th>Расходов с документами</th><th>Выгоднее всего</th><th>Платёж</th><th class="tax-cur">На ' + esc(best.title) + '</th></tr></thead><tbody>' +
       docs.rows.map(function (r) {
         return '<tr class="' + (r.documented_pct === 100 ? 'cur' : '') + '"><td>' + (r.documented_pct === 100 ? 'Все' : r.documented_pct + '%') + '</td><td>' + esc(r.best.title) +

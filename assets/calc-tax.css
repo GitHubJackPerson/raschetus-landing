@@ -17,10 +17,14 @@
 .tax-sum b { color: var(--tx); }
 .tax-sum b.neg { color: var(--neg); }
 
-/* ---- Form: turnover ---- */
-.tax-grid3.tax-grid3--first { grid-template-columns: 1.5fr 1fr 1fr; margin-top: 14px; }
-.tax-grid3.tax-grid3--first.tax-grid3--buyer { grid-template-columns: 1fr 1fr; }
-.tax-grid3 .calc-field[hidden] { display: none; }
+/* ---- Form: the two sums in sight ---- */
+.tax-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.tax-grid2[hidden] { display: none; }
+.tax-set .tax-grid3 { clear: both; margin-top: 0; }
+.tax-set .tax-switches { clear: both; }
+.calc-input[readonly] { opacity: .7; }
+.tax-link { align-self: flex-start; padding: 4px 0; border: 0; background: none; font: inherit; font-size: 12.5px; text-align: left; color: var(--lime-tx); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.tax-link[hidden] { display: none; }
 #taxForm .calc-label[data-tip]::after { max-width: 290px; }
 
 /* ---- Chart (colours by regime, checked for colour blindness on both surfaces) ---- */
@@ -71,7 +75,7 @@
 .tax-band__cap { font-weight: 600; color: var(--tx); }
 
 /* ---- Sliders ---- */
-.tax-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 30px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--hair); }
+.tax-sliders { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--hair); }
 .tax-slider { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 12px; }
 .tax-slider label { font-size: 13px; font-weight: 600; color: var(--tx); }
 .tax-slider output { font-size: 14px; font-weight: 700; white-space: nowrap; }
@@ -84,9 +88,6 @@
 .tax-slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; background: var(--lime); border: 3px solid var(--gr2); box-shadow: 0 0 0 1px var(--lime-tx); }
 .tax-slider input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--lime); border: 3px solid var(--gr2); box-shadow: 0 0 0 1px var(--lime-tx); }
 .tax-slider input:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; }
-.tax-slider input:disabled { opacity: .4; cursor: not-allowed; }
-.tax-slider__need { grid-column: 1 / -1; justify-self: start; margin-top: -6px; padding: 4px 0; border: 0; background: none; font: inherit; font-size: 12.5px; color: var(--lime-tx); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.tax-slider__need[hidden] { display: none; }
 .calc-models.tax-table { padding: 0 14px 12px; }
 .tax-table td:first-child { white-space: nowrap; }
 .tax-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -159,11 +160,8 @@
 .calc-seo p a { color: var(--lime-tx); text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 760px) {
-  .tax-grid4, .tax-grid3, .tax-grid3.tax-grid3--first { grid-template-columns: 1fr 1fr; }
-  .tax-grid3--first .calc-field:first-child, .tax-grid3--buyer .calc-field { grid-column: 1 / -1; }
-  .tax-grid3--first .calc-field:nth-child(3) .calc-label[data-tip]::after { left: auto; right: 0; }
-  .tax-grid3--first .calc-field:nth-child(2) .calc-label[data-tip]::after { left: 0; right: auto; }
-  .tax-sliders { grid-template-columns: 1fr; }
+  .tax-grid4, .tax-grid3 { grid-template-columns: 1fr 1fr; }
+  .tax-grid2 { grid-template-columns: 1fr; }
   .tax-tip { min-width: 0; padding: 8px 10px; }
   .tc-limit-name { font-size: 10.5px; }
   .calc-mode.tax-unit { position: static; clear: both; margin-bottom: 12px; }
