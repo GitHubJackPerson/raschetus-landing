@@ -16,7 +16,7 @@
     weight_kg: 'fWeight', handover_hours: 'fHandover', tax_rate_pct: 'fTaxRate', vat_rate_pct: 'fVatRate', target_roi_annual_pct: 'fTargetRoi',
     batch_units: 'fBatch', target_turnover_days: 'fBatchDays', target_monthly_profit: 'fMonthly' };
   var SELECTS = { scheme: 'fScheme', payout_deferral_days: 'fDeferral', tax_regime: 'fTaxRegime' };
-  var TEXTS = ['product_type', 'category', 'mode', 'new_fashion_seller'];
+  var TEXTS = ['product_type', 'category', 'mode', 'new_fashion_seller', 'starter_tariff'];
 
   function shareUrl(p) {
     var q = new URLSearchParams();
@@ -57,6 +57,7 @@
     if (margin !== null && isFinite(parseFloat(margin))) $(byMargin ? 'fMargin' : 'fTargetMargin').value = margin;
     if (byMargin) document.querySelector('input[name="calcMode"][value="price"]').checked = true;
     calc.syncMode();
+    $('fStarter').checked = q.get('starter_tariff') === '1';
     if (q.get('new_fashion_seller') === '1') { $('fashionField').hidden = false; $('fNewSeller').checked = true; }
 
     calc.setType({ product_type: type, category: (q.get('category') || '').slice(0, 160) || undefined });
