@@ -465,9 +465,10 @@
     var st = d.starter;
     $('starterNote').hidden = !st;
     if (st) {
-      $('starterNote').innerHTML = 'Комиссия на «Стартовом» — <b>' + pct(st.commission_pct) + '</b> вместо ' + pct(st.usual_commission_pct) +
-        '. Если ' + rub(st.price_before) + ' — цена до перехода на тариф, то после комиссии останется столько же при цене <b>' +
-        rub(st.same_income_price) + '</b>';
+      /* One flex item: .calc-meta spreads its children */
+      $('starterNote').innerHTML = '<span>На «Стартовом» Ozon снижает и предельную цену. Если ' + rub(st.price_before) +
+        ' — цена до перехода, после комиссии останется столько же при цене <b>' + rub(st.same_income_price) + '</b> (комиссия ' +
+        pct(st.commission_pct) + ' вместо ' + pct(st.usual_commission_pct) + '). Для точного расчёта укажите новую цену из кабинета Ozon.</span>';
     }
 
     /* Waterfall: цена → расходы по убыванию суммы → прибыль */
