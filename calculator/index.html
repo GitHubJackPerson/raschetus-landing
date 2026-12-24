@@ -492,10 +492,16 @@
                   <option value="168">168 дней — комиссия −3%</option>
                 </select>
               </div>
+              <div class="calc-field calc-field--check">
+                <label class="calc-check" data-tip="Комиссия не выше 15% на всех схемах, в части категорий ниже. Тариф подключают продавцы, которых пригласил Ozon: раздел «Финансы» → «Баланс»">
+                  <input type="checkbox" id="fStarter">
+                  <span>У меня подключён тариф «Стартовый»</span>
+                </label>
+              </div>
               <div class="calc-field calc-field--check" id="fashionField" hidden>
-                <label class="calc-check" data-tip="Ozon берёт 27% за продажу Fashion-товаров с новых продавцов (кабинет и оферта с 01.10.2026) до 31.03.2027">
+                <label class="calc-check" data-tip="До 31.01.2028 Ozon берёт 27% за продажу Fashion-товаров с тех, кто открыл кабинет с 1 октября по 20 декабря 2026 или вернулся к продаже Fashion">
                   <input type="checkbox" id="fNewSeller">
-                  <span>Я новый продавец на Ozon — зарегистрировался после 1 октября 2026</span>
+                  <span>У меня льготная комиссия Fashion — 27%</span>
                 </label>
               </div>
             </div>
@@ -559,6 +565,7 @@
         <div class="calc-kpis" id="kpiGrid"></div>
 
         <div class="calc-meta" id="calcMeta"></div>
+        <div class="calc-meta" id="starterNote" hidden></div>
 
         <div class="calc-block">
           <h2 class="calc-block__title">Куда уходят деньги</h2>
@@ -814,8 +821,8 @@
 
   <script>(function(){var b=document.getElementById('faqMore');if(!b)return;b.addEventListener('click',function(){document.body.classList.add('faq-all');b.remove();});})();</script>
   <script src="/assets/calc-offer.js?v=20261216" defer></script>
-  <script src="/assets/calc.js?v=20261216" defer></script>
-  <script src="/assets/calc-link.js?v=20261212" defer></script>
+  <script src="/assets/calc.js?v=20261224" defer></script>
+  <script src="/assets/calc-link.js?v=20261224" defer></script>
   <script src="/assets/player.js?v=20260913" defer></script>
   <script src="/assets/track.js?v=20261216" defer></script>
   <script src="/assets/nav.js?v=2026120601" defer></script>

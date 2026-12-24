@@ -190,6 +190,7 @@
       weight_kg: num($('fWeight')),
       handover_hours: $('fScheme').value === 'fbs' ? num($('fHandover')) : null,
       payout_deferral_days: Number($('fDeferral').value) || null,
+      starter_tariff: $('fStarter').checked ? true : null,
       new_fashion_seller: !$('fashionField').hidden && $('fNewSeller').checked ? true : null,
       target_margin_pct: num($('fTargetMargin')),
       target_roi_annual_pct: num($('fTargetRoi'))
@@ -458,6 +459,16 @@
       $('calcMeta').hidden = false;
     } else {
       $('calcMeta').hidden = true;
+    }
+
+    /* «Стартовый»: Ozon lowers the seller price with the commission; the server gives the price of the same income */
+    var st = d.starter;
+    $('starterNote').hidden = !st;
+    if (st) {
+      /* One flex item: .calc-meta spreads its children */
+      $('starterNote').innerHTML = '<span>На «Стартовом» Ozon снижает и предельную цену. Если ' + rub(st.price_before) +
+        ' — цена до перехода, после комиссии останется столько же при цене <b>' + rub(st.same_income_price) + '</b> (комиссия ' +
+        pct(st.commission_pct) + ' вместо ' + pct(st.usual_commission_pct) + '). Для точного расчёта укажите новую цену из кабинета Ozon.</span>';
     }
 
     /* Waterfall: цена → расходы по убыванию суммы → прибыль */
